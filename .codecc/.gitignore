@@ -1,0 +1,68 @@
+# .codecc directory gitignore configuration
+
+# ============================================
+# 提交到 Git（团队共享）
+# ============================================
+
+# 核心上下文文档（必须提交）
+!.codecc/_context/
+!.codecc/_context/*.md
+
+# 架构文档（必须提交）
+!.codecc/architecture/
+!.codecc/architecture/**/*.md
+!.codecc/architecture/**/*.svg
+!.codecc/architecture/**/*.png
+
+# 需求文档（必须提交）
+!.codecc/requirements/
+!.codecc/requirements/**/*.md
+
+# 知识库（必须提交）
+!.codecc/knowledge/
+!.codecc/knowledge/**/*.md
+
+# 脚本文档（必须提交）
+!.codecc/scripts/
+!.codecc/scripts/**/*.md
+
+# 文档模板（必须提交）
+!.codecc/assets/templates/
+!.codecc/assets/templates/*.md
+
+# README 文件（必须提交）
+!.codecc/**/README.md
+
+# ============================================
+# 不提交到 Git（个人私有或临时文件）
+# ============================================
+
+# 会话记录（个人私有）
+.codecc/sessions/
+
+# 备份文件（临时）
+.codecc/backup/
+
+# 截图（文件较大）
+.codecc/assets/screenshots/
+
+# 导出文件（临时数据）
+.codecc/assets/exports/
+
+# 本地配置示例中的实际配置
+.codecc/local_config/*.py
+.codecc/local_config/.env
+!.codecc/local_config/*.example
+
+# ============================================
+# 说明
+# ============================================
+#
+# 提交策略：
+# - 核心文档和模板：提交（团队共享知识）
+# - 会话记录：不提交（个人工作记录）
+# - 备份文件：不提交（临时文件）
+# - 截图和导出：不提交（文件较大，按需分享）
+#
+# 如果团队希望共享会话记录，可以注释掉：
+# # .codecc/sessions/

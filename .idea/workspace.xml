@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="e3641e7a-0fd7-4e77-93a2-2550258c05d9" name="更改" comment="fix:忽略文件恢复" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="DjangoConsoleOptions" custom-start-script="import sys; print('Python %s on %s' % (sys.version, sys.platform))&#10;import django; print('Django %s' % django.get_version())&#10;sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;if 'setup' in dir(django): django.setup()&#10;import django_manage_shell; django_manage_shell.run(PROJECT_ROOT)">
+    <option name="myCustomStartScript" value="import sys; print('Python %s on %s' % (sys.version, sys.platform))&#10;import django; print('Django %s' % django.get_version())&#10;sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;if 'setup' in dir(django): django.setup()&#10;import django_manage_shell; django_manage_shell.run(PROJECT_ROOT)" />
+  </component>
+  <component name="FlaskConsoleOptions" custom-start-script="import sys; print('Python %s on %s' % (sys.version, sys.platform)); sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;from flask.cli import ScriptInfo, NoAppException&#10;for module in [&quot;main.py&quot;, &quot;wsgi.py&quot;, &quot;app.py&quot;]:&#10;    try: locals().update(ScriptInfo(app_import_path=module, create_app=None).load_app().make_shell_context()); print(&quot;\nFlask App: %s&quot; % app.import_name); break&#10;    except NoAppException: pass">
+    <envs>
+      <env key="FLASK_APP" value="app" />
+    </envs>
+    <option name="myCustomStartScript" value="import sys; print('Python %s on %s' % (sys.version, sys.platform)); sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;from flask.cli import ScriptInfo, NoAppException&#10;for module in [&quot;main.py&quot;, &quot;wsgi.py&quot;, &quot;app.py&quot;]:&#10;    try: locals().update(ScriptInfo(app_import_path=module, create_app=None).load_app().make_shell_context()); print(&quot;\nFlask App: %s&quot; % app.import_name); break&#10;    except NoAppException: pass" />
+    <option name="myEnvs">
+      <map>
+        <entry key="FLASK_APP" value="app" />
+      </map>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="feature/flow-anti-stuck-3.11" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3JaAEqJBPqEvFYsGeehSdFbBOGj" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Django 服务器.BKFlow.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.1-ENV. Interface (8000).executor&quot;: &quot;Run&quot;,
+    &quot;Python.1. Interface (8000).executor&quot;: &quot;Run&quot;,
+    &quot;Python.2-ENV. Engine (8001).executor&quot;: &quot;Run&quot;,
+    &quot;Python.2. Engine (8001).executor&quot;: &quot;Run&quot;,
+    &quot;Python.3-ENV. Celery Worker.executor&quot;: &quot;Run&quot;,
+    &quot;Python.3. Celery Worker.executor&quot;: &quot;Run&quot;,
+    &quot;Python.4. Celery Beat.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feature/full-tenant-space-refactor&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/program/project/BAK1/BKFlow/owner/需求&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;npm.5. Frontend (9007).executor&quot;: &quot;Run&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\program\project\BAK1\BKFlow\owner\需求" />
+      <recent name="D:\program\project\BAK1\BKFlow\owner" />
+      <recent name="D:\program\project\BAK1\BKFlow\owner\需求\4、流程防卡\个人记录\方案" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\program\project\BAK1\BKFlow\.codecc" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Python.2. Engine (8001)">
+    <list>
+      <item itemvalue="npm.5. Frontend (9007)" />
+      <item itemvalue="Python.1-ENV. Interface (8000)" />
+      <item itemvalue="Python.2-ENV. Engine (8001)" />
+      <item itemvalue="Python.3-ENV. Celery Worker" />
+      <item itemvalue="Python.4-ENV. Celery Beat" />
+      <item itemvalue="Python.1. Interface (8000)" />
+      <item itemvalue="Python.2. Engine (8001)" />
+      <item itemvalue="Python.3. Celery Worker" />
+      <item itemvalue="Python.4. Celery Beat" />
+    </list>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-c59985aa861c-c2ffad84badb-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-261.24374.152" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="e3641e7a-0fd7-4e77-93a2-2550258c05d9" name="更改" comment="" />
+      <created>1789888696835</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1789888696835</updated>
+      <workItem from="1789888698017" duration="2008000" />
+      <workItem from="1789893351424" duration="12206000" />
+      <workItem from="1789957102490" duration="22862000" />
+      <workItem from="1790040428223" duration="23145000" />
+      <workItem from="1790127000642" duration="18470000" />
+      <workItem from="1790213345999" duration="21335000" />
+      <workItem from="1790558902609" duration="20186000" />
+      <workItem from="1790646711177" duration="13060000" />
+      <workItem from="1790669625540" duration="675000" />
+      <workItem from="1790672429097" duration="23247000" />
+      <workItem from="1791419492225" duration="25321000" />
+      <workItem from="1791509734363" duration="23953000" />
+      <workItem from="1791595743103" duration="21213000" />
+      <workItem from="1791768793453" duration="14924000" />
+      <workItem from="1791855524099" duration="43308000" />
+      <workItem from="1792032383471" duration="13912000" />
+      <workItem from="1792120411796" duration="33338000" />
+      <workItem from="1792223608512" duration="7882000" />
+      <workItem from="1792373307200" duration="21030000" />
+      <workItem from="1792459547422" duration="40772000" />
+      <workItem from="1792546334458" duration="34101000" />
+      <workItem from="1792632409028" duration="28493000" />
+      <workItem from="1792719083693" duration="18484000" />
+      <workItem from="1792978832608" duration="4277000" />
+      <workItem from="1792986507880" duration="5670000" />
+      <workItem from="1793066255475" duration="2635000" />
+      <workItem from="1793151258165" duration="1826000" />
+      <workItem from="1793237866408" duration="600000" />
+      <workItem from="1793585453184" duration="8783000" />
+      <workItem from="1793606566404" duration="242000" />
+      <workItem from="1793606814360" duration="249000" />
+      <workItem from="1793607068357" duration="7735000" />
+      <workItem from="1793670519810" duration="11026000" />
+      <workItem from="1793775795477" duration="5410000" />
+      <workItem from="1793842659468" duration="14967000" />
+      <workItem from="1794188169398" duration="17214000" />
+      <workItem from="1794448159341" duration="17838000" />
+      <workItem from="1794792457040" duration="37645000" />
+      <workItem from="1795055098840" duration="23574000" />
+      <workItem from="1795398173057" duration="1332000" />
+      <workItem from="1795744309668" duration="4659000" />
+      <workItem from="1796004104965" duration="29205000" />
+      <workItem from="1797329078876" duration="27113000" />
+      <workItem from="1797824071422" duration="3715000" />
+      <workItem from="1797836971046" duration="6542000" />
+    </task>
+    <task id="LOCAL-00001" summary="fix:忽略文件恢复">
+      <option name="closed" value="true" />
+      <created>1793776615062</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1793776615062</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="RECENT_FILTERS">
+      <map>
+        <entry key="Branch">
+          <value>
+            <list>
+              <RecentGroup>
+                <option name="FILTER_VALUES">
+                  <option value="feature/full-tenant-space-refactor" />
+                </option>
+              </RecentGroup>
+              <RecentGroup>
+                <option name="FILTER_VALUES">
+                  <option value="feature/admin-randomization" />
+                </option>
+              </RecentGroup>
+              <RecentGroup>
+                <option name="FILTER_VALUES">
+                  <option value="feature/kms-integration" />
+                </option>
+              </RecentGroup>
+              <RecentGroup>
+                <option name="FILTER_VALUES">
+                  <option value="master" />
+                </option>
+              </RecentGroup>
+            </list>
+          </value>
+        </entry>
+      </map>
+    </option>
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="CUSTOM_BOOLEAN_PROPERTIES">
+                <map>
+                  <entry key="Show.Git.Branches" value="false" />
+                </map>
+              </option>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="feature/full-tenant-space-refactor" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="fix:忽略文件恢复" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix:忽略文件恢复" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/BKFlow$4__Celery_Beat.coverage" NAME="4. Celery Beat 覆盖结果" MODIFIED="1794216167984" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/BKFlow$2_ENV__Engine__8001_.coverage" NAME="2-ENV. Engine (8001) 覆盖结果" MODIFIED="1794905417756" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/BKFlow$3_ENV__Celery_Worker.coverage" NAME="3-ENV. Celery Worker 覆盖结果" MODIFIED="1794216165124" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/BKFlow$2__Engine__8001_.coverage" NAME="2. Engine (8001) 覆盖结果" MODIFIED="1797837059372" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/BKFlow$1_ENV__Interface__8000_.coverage" NAME="1-ENV. Interface (8000) 覆盖结果" MODIFIED="1794904927075" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/BKFlow$3__Celery_Worker.coverage" NAME="3. Celery Worker 覆盖结果" MODIFIED="1793607746909" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/BKFlow$1__Interface__8000_.coverage" NAME="1. Interface (8000) 覆盖结果" MODIFIED="1797838292864" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+  </component>
+</project>

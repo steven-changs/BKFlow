@@ -1,0 +1,89 @@
+4. ContextValue 表 — 上下文变量（M条）
+
+# 变量1：email_addr
+ContextValue.objects.create(
+    pipeline_id="flow_001",
+    key="email_addr",
+    type=1,                                # plain 类型
+    serializer="json",
+    value='"user@example.com"',            # JSON序列化的值
+    references="[]",                       # 不引用其他变量
+    code=""
+)
+
+# 变量2：ticket_title（计算型变量）
+ContextValue.objects.create(
+    pipeline_id="flow_001",
+    key="ticket_title",
+    type=2,                                # splice 类型（拼接）
+    serializer="json",
+    value='""',                            # 初始值为空
+    references='["email_addr"]',           # 引用 email_addr
+    code=""
+)
+
+这个表 实际的作用：
+
+存储上下文变量，
+上下文变量 是指的是 谁的上下文变量
+是否一个流程每开启一个进程，就会存在这份变量的数据 是按照流程做分类，把该流程的所有节点的变量 都归属到 pipeline_id= flow_001 下面吗
+
+流程里面有一个全局变量的逻辑 是否就是这个表控制的，因为所有节点的输出都会保存到全局变量里面，如果流程中其他节点使用到直接从全局变量中获取
+
+# Component 定义（开发时）
+class ValidateOrderService(Service):
+    def inputs_format(self):
+        return [
+            self.InputItem(
+                key="order_id",    # ← 输入项的 key
+                type="string",
+                name="订单ID"
+            ),
+            self.InputItem(
+                key="operator",    # ← 输入项的 key
+                type="string",
+                name="操作人"
+            )
+        ]
+
+    def execute(self, data, parent_data):
+        # 获取输入
+        order_id = data.get_one_of_inputs("order_id")  # ← 通过 key 获取
+        operator = data.get_one_of_inputs("operator")
+
+        # 执行验证
+        validate(order_id, operator)
+        return True
+
+# 流程定义（使用时）
+"inputs": {
+    "order_id": {"value": "${order_id}"},    # ← key 必须匹配
+    "operator": {"value": "${operator}"}     # ← key 必须匹配
+}
+这一段详细解释一下
+
+
+bk_admin_xxx  每次运维注入的会不一样
+管理员用户名涉及到表一些字段的修改，通过迁移文件中查询  确认是否需要修改表数据，有哪些表修改 
+确认 是否每次运维注入 可能会不一样
+
+当前方案 其实是兼容了每次 运维都注入不同的场景
+
+
+### Q4: 前端如何获取管理员用户名？
+
+**A**: 前端应该通过后端API获取配置，不应该硬编码。可以在系统初始化时调用配置接口，将管理员用户名存储在Vuex中。
+
+问题4：额外提问
+前端展示 用户名的数据 当前是什么逻辑
+表格等位置的管理员 名称 我理解是需要查表获得名称，而表中 用户名字段数据 则是通过 迁移文件 修改完成 
+那通过系统初始化调用接口，存储用户名到vuex 中的场景在哪里
+
+
+- `bkflow/space/management/commands/migrate_admin_username.py` (可选)
+为什么这个内容是可选的
+bk_admin_xxx  每次运维注入的会不一样
+管理员用户名涉及到表一些字段的修改，通过迁移文件中查询  确认是否需要修改表数据，有哪些表修改 
+确认 是否每次运维注入 可能会不一样
+
+当前方案 其实是兼容了每次 运维都注入不同的场景

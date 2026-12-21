@@ -1,0 +1,50 @@
+diff --git a/app_desc.yaml b/app_desc.yaml
+index fa16a9e1..c8388785 100644
+--- a/app_desc.yaml
++++ b/app_desc.yaml
+@@ -65,11 +65,11 @@ modules:
+         plan: 4C2G5R
+         replicas: 2
+       beat:
+-        command: celery -A blueapps.core.celery beat -l info
++        command: celery -A config beat -l info
+         plan: 4C1G5R
+         replicas: 1
+       worker:
+-        command: celery -A blueapps.core.celery worker -n interface_worker@%h -P threads -c 100 -l info
++        command: celery -A config worker -n interface_worker@%h -P gevent -c 100 -l info
+         plan: 4C2G5R
+         replicas: 2
+     svc_discovery:
+@@ -116,15 +116,15 @@ modules:
+         value: *DEFAULT_ENGINE_INTERNAL_TOKEN
+     processes: &default_engine_processes
+       er-e:
+-        command: celery -A blueapps.core.celery worker -P threads -Q er_execute_${BKFLOW_MODULE_CODE} -n er_e_worker@%h -c 100 -l info
++        command: celery -A config worker -P gevent -Q er_execute_${BKFLOW_MODULE_CODE} -n er_e_worker@%h -c 100 -l info
+         plan: 4C4G5R
+         replicas: 2
+       er-s:
+-        command: celery -A blueapps.core.celery worker -P threads -Q er_schedule_${BKFLOW_MODULE_CODE} -n er_s_worker@%h -c 100 -l info
++        command: celery -A config worker -P gevent -Q er_schedule_${BKFLOW_MODULE_CODE} -n er_s_worker@%h -c 100 -l info
+         plan: 4C4G5R
+         replicas: 2
+       cworker:
+-        command: celery -A blueapps.core.celery worker -P threads -Q celery,pipeline_additional_task,pipeline_additional_task_priority,task_common_${BKFLOW_MODULE_CODE},task_callback_${BKFLOW_MODULE_CODE},node_auto_retry_${BKFLOW_MODULE_CODE},timeout_node_execute_${BKFLOW_MODULE_CODE},timeout_node_record_${BKFLOW_MODULE_CODE} -n common_worker@%h -c 10 -l info
++        command: celery -A config worker -P gevent -Q celery,pipeline_additional_task,pipeline_additional_task_priority,task_common_${BKFLOW_MODULE_CODE},task_callback_${BKFLOW_MODULE_CODE},node_auto_retry_${BKFLOW_MODULE_CODE},timeout_node_execute_${BKFLOW_MODULE_CODE},timeout_node_record_${BKFLOW_MODULE_CODE} -n common_worker@%h -c 10 -l info
+         plan: 4C1G5R
+         replicas: 2
+       timeout:
+@@ -136,10 +136,10 @@ modules:
+         plan: 4C2G5R
+         replicas: 2
+       beat:
+-        command: celery -A blueapps.core.celery beat -l info
++        command: celery -A config beat -l info
+         plan: 4C1G5R
+         replicas: 1
+       clean-worker:
+-        command: celery -A blueapps.core.celery worker -P threads -Q clean_task_${BKFLOW_MODULE_CODE} -n clean_worker@%h -c 100 -l info
++        command: celery -A config worker -P gevent -Q clean_task_${BKFLOW_MODULE_CODE} -n clean_worker@%h -c 100 -l info
+         plan: 4C4G5R
+         replicas: 1

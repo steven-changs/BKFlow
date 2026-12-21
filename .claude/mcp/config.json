@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "bkflow-manager": {
+      "command": "node",
+      "args": ["D:\\program\\project\\BKFlow\\.claude\\mcp\\bkflow-manager\\index.js"],
+      "env": {}
+    }
+  }
+}

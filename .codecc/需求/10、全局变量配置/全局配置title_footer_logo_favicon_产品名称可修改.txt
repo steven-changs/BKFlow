@@ -1,0 +1,154 @@
+=== 第 1 页 ===
+
+全局配置title/footer/logo/favicon/产品名称可修改
+2026-11-10 19:25
+
+
+=== 第 2 页 ===
+
+目录
+各产品title上云环境/私有化环境明细
+各产品如何获取配置文件并更新到目标环境
+各环境bkrepo的相对路径，看在线Excel
+base.js 在各环境的绝对值，看在线Excel
+bkrepo 的目录命名规范
+全局配置修订方案
+合作方提供手动修订方案
+其他产品手动修订方案
+
+
+=== 第 3 页 ===
+
+大纲
+各产品如何获取配置文件并更新到目标环境
+1. 所有环境的配置文件都提前写好了（若是有遗漏，找herazhang）
+2. 上云预发布环境，生产环境，SG环境更新只能找alickchen
+举例：权限中心更新上云预发布环境的配置信息，发链接给alickchen，让他更新
+3. 其他环境找 v_ljiawenli （已更新）
+各产品title上云环境/私有化环境明细
+各产品如何获取配置文件并更新到目标环境
+各环境bkrepo的相对路径，
+看在线Excel
+base.js 在各环境的绝对值，
+看在线Excel
+bkrepo 的目录命名规范
+全局配置修订方案
+合作方提供手动修订方案
+其他产品手动修订方案
+各产品title上云环境/私有化环境明细
+http://bkrepo.bk-dev.woa.com/ui/blueking/repoList?c=1&l=20
+http://bkrepo.bk-dev.woa.com/ui/blueking/generic?repoName=bk-config-stage&path=%2Fbk-config-stage%2Fb
+k_iam%2Fdefault&storeType=local&c=1&l=20
+
+
+=== 第 4 页 ===
+
+各环境bkrepo的相对路径，
+相对路径变量名
+运维公共变量 bkSharedResUrl @alickchen 添加到各个环境
+PaaS环境变量 BKPAAS_SHARED_RES_URL @jiayuan添加到各个环境
+ 
+base.js 在各环境的绝对值，
+bk-dev环境
+ 取值，跟私有化一致，默认模板
+BKOP环境 
+ 取值，不开启该特性，无需配置
+上云环境
+ 取值，以下7个是跟私有化有差异的点
+相对路径变量名，由运维提供 bkSharedResUrl 已加入到公共变量
+ 
+bkrepo 的目录命名规范
+blueking/bk-config
+产品标识 参考app_code，只做标识，所有环境（上云/BKOP/SG/私有化）保持目录一致。 若是出现连字
+符，统一用下划线。作为配置文件
+正确 bk_om；bkom；
+错误 bk-om（使用中划线）；om（不具备标识符）
+看在线Excel
+看在线Excel
+https://bk-dev.woa.com/
+https://bkop.woa.com/console/
+https://open.woa.com/
+
+
+=== 第 5 页 ===
+
+ 
+全局配置修订方案
+npm包：
+源码仓库：
+项目使用参考：
+ 
+npm包带有比较详细的文档，这里再做一些补充说明。
+库主要导出 getPlatformConfig setShortcutIcon setDocumentTitle 三个方法，其中 getPlatformCo
+nfig 是必须的，另外两个为辅助方法。
+ 
+方法 getPlatformConfig 用来获取在 bkSharedResUrl（bkrepo或cdn） 中的配置，各平台的配置都以 base.js 存
+放，其它资源如 logo、favicon 文件也存放在此处。
+url 的拼接格式，${bkSharedResUrl}/${目录名}/base.js
+https://www.npmjs.com/package/@blueking/platform-config
+https://git.woa.com/bkmagicbox/bkui-monorepo/tree/feat/platform-config/packages/platform-config
+https://github.com/TencentBlueKing/bk-cmdb/pull/7991
+const config = await getPlatformConfig(url, defaults)
+1
+
+
+=== 第 6 页 ===
+
+bkSharedResUrl
+共享资源的地址，后端以配置的方式注入给前端
+heml 部署的产品：bkSharedResUrl
+SaaS：开发者中心会注入系统环境变量:BKPAAS_SHARED_RES_URL
+目录名，如 bk_cmdb，对照上方 “bkrepo 的目录命名规范”
+defaults，如果获取配置失败，会使用传入的 defaults，所以它是必须的，是兜底的值，其中
+version，是必须的，因为在 footerCopyright 中依赖此值
+其它，根据业务的需要，传入用到的配置，如
+返回值说明：
+ 
+获取配置失败的情况：
+1. 请求返回非200状态，或者请求是一个非js文件，都会捕获为失败，此时返回的配置值以传入的默认值为基础
+2. 方案不允许产生一个错误的请求，可先判断 bkSharedResUrl 是否为空，为空则使用 getPlatformConfig(defaults)
+仅传入默认值，将不会发起请求，
+ 
+合作方提供手动修订方案
+ {
+1
+name: '蓝鲸配置平台',
+2
+nameEn: 'BK CMDB',
+3
+brandName: '腾讯蓝鲸智云',
+4
+brandNameEn: 'BlueKing',
+5
+favicon: '/static/favicon.ico',
+6
+version: window.Site.version // version 可能是个变量
+7
+  }
+8
+https://git.woa.com/bkmagicbox/bkui-monorepo/tree/feat/platform-config/packages/platform-config#%E
+9%85%8D%E7%BD%AE%E5%AD%97%E6%AE%B5%E8%AF%B4%E6%98%8E
+参考
+// 仅传入默认值，不请求远程数据，但同样可以得到i18n及markdown转换之后的值，在使用时无
+需关心数据结构的差异
+1
+const config = await getPlatformConfig(defaults)
+2
+1.登录页.pdf
+2.桌面.pdf
+3.用户管理SaaS.pdf
+4.权限中心SaaS.pdf
+5.监控平台SaaS.pdf
+6.节点管理.pdf
+7.apigateway.pdf
+8.配置平台CMDB.pdf
+9.作业平台JOB.pdf
+10.开发者中心.pdf
+
+
+=== 第 7 页 ===
+
+其他产品手动修订方案
+ 
+蓝鲸平台V5 UI个性化修改清单（去掉蓝鲸字眼）+标准运维+流程服务.pdf
+

@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BKFlow 全租户空间改造方案。system 创建空间并发布公共流程 S，test 用户可复制为自己的流程 T，或直接从 S 发起归 test 的任务。" width="1080" height="1769" viewBox="0 0 755 1236" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title>BKFlow 全租户空间改造方案 · 平台接入与用户使用流程</title>
+<desc>同一个全租户应用 A 以 system 身份创建空间，已认证的 system 创建人成为管理员并发布公共流程 S。平台为 test 用户查询流程。S 的正式版只读，用户可按需复制为 T 后编辑，也可直接从 S 手动创建任务 301。票据绑定 test 用户，任务和执行结果均归 test。</desc>
+<rect x="0" y="0" width="755" height="1236" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="17" y="24" fill="#1f4ea3" font-size="13" font-weight="600" text-anchor="start">BKFlow   /   全租户空间 · 改造方案</text>
+<text x="17" y="53" fill="#142e48" font-size="22" font-weight="600" text-anchor="start">平台接入与用户使用流程</text>
+<path d="M539 49H568" fill="none" stroke="#667788" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M562 45L568 49l-6 4" fill="none" stroke="#667788" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="576" y="53" fill="#516478" font-size="12" font-weight="400" text-anchor="start">请求</text>
+<path d="M635 49H664" fill="none" stroke="#667788" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M658 45L664 49l-6 4" fill="none" stroke="#667788" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="672" y="53" fill="#516478" font-size="12" font-weight="400" text-anchor="start">返回</text>
+<text x="17" y="84" fill="#1f4ea3" font-size="13" font-weight="600" text-anchor="start">01</text>
+<text x="43" y="84" fill="#142e48" font-size="16" font-weight="600" text-anchor="start">创建空间与配置管理员</text>
+<text x="737" y="83" fill="#516478" font-size="12.5" font-weight="400" text-anchor="end">API 创建 · 全租户应用 + 已验证的 system 用户</text>
+<rect x="14" y="97" width="727" height="235" rx="9" fill="#fbfcfe" stroke="#d2d7dc" stroke-width="1"/>
+<path d="M15 140H740" fill="none" stroke="#d2d7dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256.33333333333337 97v235" fill="none" stroke="#d2d7dc" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M498.6666666666667 97v235" fill="none" stroke="#d2d7dc" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<g transform="translate(79.96666666666668 118) scale(0.87)" fill="none" stroke="#1f4ea3" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="-2" cy="-4" r="3.7"/>
+<path d="M-9 8 V6 Q-9 2 -2 2 Q1 2 3 3"/>
+<path d="M6 0 L10 2 V5 Q10 8 6 10 Q2 8 2 5 V2 Z"/>
+</g>
+<text x="145.16666666666669" y="123" fill="#142e48" font-size="15" font-weight="600" text-anchor="middle">system 创建人</text>
+<g transform="translate(289.15 118) scale(0.87)" fill="none" stroke="#1f4ea3" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-10 -4 L0 -9 L10 -4 L0 1 Z M-10 0 L0 5 L10 0 M-10 4 L0 9 L10 4"/>
+</g>
+<text x="387.5" y="123" fill="#142e48" font-size="15" font-weight="600" text-anchor="middle">平台后端 · 全租户应用 A</text>
+<g transform="translate(585.9333333333334 118) scale(0.87)" fill="none" stroke="#1f4ea3" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-10 -3H-4V3H-10Z M4 -9H10V-3H4Z M4 3H10V9H4Z M-4 0H0 M0 -6V6 M0 -6H4 M0 6H4"/>
+</g>
+<text x="629.8333333333334" y="123" fill="#142e48" font-size="15" font-weight="600" text-anchor="middle">BKFlow</text>
+<rect x="35.000000000000014" y="153" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="135.16666666666669" y="179" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">申请创建全租户空间</text>
+<text x="135.16666666666669" y="199" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">已验证的 system 用户</text>
+<rect x="277.3333333333333" y="153" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="377.5" y="179" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">调用 create_space</text>
+<text x="377.5" y="199" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">X-Bk-Tenant-Id: system</text>
+<rect x="519.6666666666667" y="153" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="619.8333333333334" y="179" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">校验并绑定应用 A</text>
+<text x="619.8333333333334" y="199" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">global 空间归 system</text>
+<path d="M240.33333333333337 183H272.3333333333333" fill="none" stroke="#1f4ea3" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M266.3333333333333 179L272.3333333333333 183l-6 4" fill="none" stroke="#1f4ea3" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M482.6666666666667 183H514.6666666666667" fill="none" stroke="#1f4ea3" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M508.66666666666674 179L514.6666666666667 183l-6 4" fill="none" stroke="#1f4ea3" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M619.8333333333334 216V232H430.2" fill="none" stroke="#1f4ea3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M436.2 228l-6 4 6 4" fill="none" stroke="#1f4ea3" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="327.8" y="222" width="99.4" height="20" rx="5" fill="#edf2fb" stroke="none" stroke-width="1"/>
+<text x="377.5" y="236" fill="#1f4ea3" font-size="12" font-weight="500" text-anchor="middle">保存 space_id</text>
+<rect x="35.000000000000014" y="256" width="200.33333333333334" height="60" rx="7" fill="#ebf0fa" stroke="#6189d7" stroke-width="1.35"/>
+<g transform="translate(58.000000000000014 286) scale(0.84)" fill="none" stroke="#1f4ea3" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<rect x="-11" y="-8" width="22" height="16" rx="2"/>
+<path d="M-11 -3H11 M-7 -5.5 H-6 M-3 -5.5H-2 M-6 0H6V5H-6Z"/>
+</g>
+<text x="145.16666666666669" y="282" fill="#1c468b" font-size="14" font-weight="600" text-anchor="middle">登录 BKFlow Web</text>
+<text x="145.16666666666669" y="302" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">创建人任首位管理员</text>
+<rect x="519.6666666666667" y="256" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="619.8333333333334" y="282" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">发布公共流程 S</text>
+<text x="619.8333333333334" y="302" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">S 归 system，仅共享正式版</text>
+<path d="M241.33333333333337 292H513.6666666666667" fill="none" stroke="#1f4ea3" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M507.66666666666674 288L513.6666666666667 292l-6 4" fill="none" stroke="#1f4ea3" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="377.5" y="281" fill="#516478" font-size="12.3" font-weight="500" text-anchor="middle">管理配置与凭证（限 system 空间管理员）</text>
+<text x="17" y="363" fill="#066665" font-size="13" font-weight="600" text-anchor="start">02</text>
+<text x="43" y="363" fill="#142e48" font-size="16" font-weight="600" text-anchor="start">查看与编排流程</text>
+<text x="737" y="362" fill="#516478" font-size="12.5" font-weight="400" text-anchor="end">平台以 test 租户访问同一空间，可按需复制后编辑</text>
+<rect x="14" y="375" width="727" height="432" rx="9" fill="#fafdfc" stroke="#d2d7dc" stroke-width="1"/>
+<path d="M15 418H740" fill="none" stroke="#d2d7dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256.33333333333337 375v432" fill="none" stroke="#d2d7dc" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M498.6666666666667 375v432" fill="none" stroke="#d2d7dc" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<g transform="translate(80.56666666666669 396) scale(0.87)" fill="none" stroke="#066665" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="-2" cy="-4" r="3.7"/>
+<path d="M-9 8 V6 Q-9 2 -2 2 Q1 2 3 3"/>
+<path d="M3 3 Q5 4 5 7 V8"/>
+</g>
+<text x="145.16666666666669" y="401" fill="#142e48" font-size="15" font-weight="600" text-anchor="middle">test 租户用户</text>
+<g transform="translate(289.15 396) scale(0.87)" fill="none" stroke="#066665" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-10 -4 L0 -9 L10 -4 L0 1 Z M-10 0 L0 5 L10 0 M-10 4 L0 9 L10 4"/>
+</g>
+<text x="387.5" y="401" fill="#142e48" font-size="15" font-weight="600" text-anchor="middle">平台后端 · 全租户应用 A</text>
+<g transform="translate(585.9333333333334 396) scale(0.87)" fill="none" stroke="#066665" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-10 -3H-4V3H-10Z M4 -9H10V-3H4Z M4 3H10V9H4Z M-4 0H0 M0 -6V6 M0 -6H4 M0 6H4"/>
+</g>
+<text x="629.8333333333334" y="401" fill="#142e48" font-size="15" font-weight="600" text-anchor="middle">BKFlow</text>
+<rect x="35.000000000000014" y="431" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="135.16666666666669" y="457" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">打开平台流程列表</text>
+<text x="135.16666666666669" y="477" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">以 test 租户身份登录</text>
+<rect x="277.3333333333333" y="431" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="377.5" y="457" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">get_template_list</text>
+<text x="377.5" y="477" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">X-Bk-Tenant-Id: test</text>
+<rect x="519.6666666666667" y="431" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="619.8333333333334" y="457" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">返回 test 自有流程</text>
+<text x="619.8333333333334" y="477" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">及 system 已发布的流程</text>
+<path d="M240.33333333333337 461H272.3333333333333" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M266.3333333333333 457L272.3333333333333 461l-6 4" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M482.6666666666667 461H514.6666666666667" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M508.66666666666674 457L514.6666666666667 461l-6 4" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M619.8333333333334 514H135.16666666666669" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M141.16666666666669 510L135.16666666666669 514l6 4" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="207.70000000000002" y="503" width="339.59999999999997" height="22" rx="4" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="377.5" y="518" fill="#516478" font-size="12.6" font-weight="500" text-anchor="middle">平台标记 S 为只读，可直接用它创建任务（见 03）</text>
+<rect x="35.000000000000014" y="537" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="135.16666666666669" y="563" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">复制 S 为流程 T</text>
+<text x="135.16666666666669" y="583" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">也可直接新建本租户流程</text>
+<rect x="277.3333333333333" y="537" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="377.5" y="563" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">校验 test 用户业务权限</text>
+<text x="377.5" y="583" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">create_template</text>
+<rect x="519.6666666666667" y="537" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="619.8333333333334" y="563" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">创建 test 自有流程 T</text>
+<text x="619.8333333333334" y="583" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">S 保持只读，副本可编辑</text>
+<path d="M240.33333333333337 567H272.3333333333333" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M266.3333333333333 563L272.3333333333333 567l-6 4" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M482.6666666666667 567H514.6666666666667" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M508.66666666666674 563L514.6666666666667 567l-6 4" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M619.8333333333334 600V616H428.4" fill="none" stroke="#066665" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M434.4 612l-6 4 6 4" fill="none" stroke="#066665" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="329.6" y="606" width="95.8" height="20" rx="5" fill="#ebf5f4" stroke="none" stroke-width="1"/>
+<text x="377.5" y="620" fill="#066665" font-size="12" font-weight="500" text-anchor="middle">template_id</text>
+<path d="M377.5 627v13m-3 -4l3 4 3 -4" fill="none" stroke="#066665" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="277.3333333333333" y="643" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="377.5" y="669" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">为 test 用户申请票据</text>
+<text x="377.5" y="689" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">apply_token</text>
+<rect x="519.6666666666667" y="643" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="619.8333333333334" y="669" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">票据绑定 test 和当前用户</text>
+<text x="619.8333333333334" y="689" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">TEMPLATE · T · EDIT</text>
+<path d="M482.6666666666667 666H514.6666666666667" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M508.66666666666674 662L514.6666666666667 666l-6 4" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M514.6666666666667 681H482.6666666666667" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M488.6666666666667 677L482.6666666666667 681l6 4" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="35.000000000000014" y="643" width="200.33333333333334" height="60" rx="7" fill="#e8f3f2" stroke="#47a198" stroke-width="1.35"/>
+<g transform="translate(58.000000000000014 673) scale(0.84)" fill="none" stroke="#066665" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<rect x="-11" y="-8" width="22" height="16" rx="2"/>
+<path d="M-11 -3H11 M-7 -5.5 H-6 M-3 -5.5H-2 M-6 0H6V5H-6Z"/>
+</g>
+<text x="145.16666666666669" y="669" fill="#09575d" font-size="14" font-weight="600" text-anchor="middle">打开流程 T 的画布</text>
+<text x="145.16666666666669" y="689" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">iframe · ID + Token</text>
+<path d="M272.3333333333333 673H240.33333333333337" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M246.33333333333337 669L240.33333333333337 673l6 4" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M135.16666666666669 706V728m-4 -5l4 5 4 -5" fill="none" stroke="#066665" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="35.000000000000014" y="732" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="135.16666666666669" y="758" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">编排并发布 T</text>
+<text x="135.16666666666669" y="778" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">在平台内的 BKFlow 页面</text>
+<rect x="519.6666666666667" y="732" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="619.8333333333334" y="758" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">校验后发布流程 T</text>
+<text x="619.8333333333334" y="778" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">仅允许编辑本租户流程</text>
+<path d="M241.33333333333337 768H513.6666666666667" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M507.66666666666674 764L513.6666666666667 768l-6 4" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="377.5" y="757" fill="#516478" font-size="12.3" font-weight="500" text-anchor="middle">登录态 + Bkflow-TOKEN</text>
+<text x="17" y="837" fill="#066665" font-size="13" font-weight="600" text-anchor="start">03</text>
+<text x="43" y="837" fill="#142e48" font-size="16" font-weight="600" text-anchor="start">执行共享流程</text>
+<text x="737" y="836" fill="#516478" font-size="12.5" font-weight="400" text-anchor="end">直接用 S 创建任务，无需先复制为 T</text>
+<rect x="14" y="849" width="727" height="374" rx="9" fill="#fafdfc" stroke="#d2d7dc" stroke-width="1"/>
+<path d="M15 892H740" fill="none" stroke="#d2d7dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256.33333333333337 849v374" fill="none" stroke="#d2d7dc" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M498.6666666666667 849v374" fill="none" stroke="#d2d7dc" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<g transform="translate(80.56666666666669 870) scale(0.87)" fill="none" stroke="#066665" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="-2" cy="-4" r="3.7"/>
+<path d="M-9 8 V6 Q-9 2 -2 2 Q1 2 3 3"/>
+<path d="M3 3 Q5 4 5 7 V8"/>
+</g>
+<text x="145.16666666666669" y="875" fill="#142e48" font-size="15" font-weight="600" text-anchor="middle">test 租户用户</text>
+<g transform="translate(289.15 870) scale(0.87)" fill="none" stroke="#066665" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-10 -4 L0 -9 L10 -4 L0 1 Z M-10 0 L0 5 L10 0 M-10 4 L0 9 L10 4"/>
+</g>
+<text x="387.5" y="875" fill="#142e48" font-size="15" font-weight="600" text-anchor="middle">平台后端 · 全租户应用 A</text>
+<g transform="translate(585.9333333333334 870) scale(0.87)" fill="none" stroke="#066665" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-10 -3H-4V3H-10Z M4 -9H10V-3H4Z M4 3H10V9H4Z M-4 0H0 M0 -6V6 M0 -6H4 M0 6H4"/>
+</g>
+<text x="629.8333333333334" y="875" fill="#142e48" font-size="15" font-weight="600" text-anchor="middle">BKFlow</text>
+<rect x="35.000000000000014" y="905" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="135.16666666666669" y="931" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">从 S 手动发起任务</text>
+<text x="135.16666666666669" y="951" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">选择 system 发布的正式版</text>
+<rect x="277.3333333333333" y="905" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="377.5" y="931" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">校验 test 用户业务权限</text>
+<text x="377.5" y="951" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">create_task</text>
+<rect x="519.6666666666667" y="905" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="619.8333333333334" y="931" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">创建任务 301</text>
+<text x="619.8333333333334" y="951" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">任务归 test，等待启动</text>
+<path d="M240.33333333333337 935H272.3333333333333" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M266.3333333333333 931L272.3333333333333 935l-6 4" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M482.6666666666667 935H514.6666666666667" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M508.66666666666674 931L514.6666666666667 935l-6 4" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M619.8333333333334 968V984H414.8" fill="none" stroke="#066665" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M420.8 980l-6 4 6 4" fill="none" stroke="#066665" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="343.2" y="974" width="68.6" height="20" rx="5" fill="#ebf5f4" stroke="none" stroke-width="1"/>
+<text x="377.5" y="988" fill="#066665" font-size="12" font-weight="500" text-anchor="middle">task_id</text>
+<path d="M377.5 995v13m-3 -4l3 4 3 -4" fill="none" stroke="#066665" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="277.3333333333333" y="1011" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="377.5" y="1037" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">为 test 用户申请票据</text>
+<text x="377.5" y="1057" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">apply_token</text>
+<rect x="519.6666666666667" y="1011" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="619.8333333333334" y="1037" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">票据绑定 test 和当前用户</text>
+<text x="619.8333333333334" y="1057" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">TASK · 301 · OPERATE</text>
+<path d="M482.6666666666667 1034H514.6666666666667" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M508.66666666666674 1030L514.6666666666667 1034l-6 4" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M514.6666666666667 1049H482.6666666666667" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M488.6666666666667 1045L482.6666666666667 1049l6 4" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="35.000000000000014" y="1011" width="200.33333333333334" height="60" rx="7" fill="#e8f3f2" stroke="#47a198" stroke-width="1.35"/>
+<g transform="translate(58.000000000000014 1041) scale(0.84)" fill="none" stroke="#066665" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<rect x="-11" y="-8" width="22" height="16" rx="2"/>
+<path d="M-11 -3H11 M-7 -5.5 H-6 M-3 -5.5H-2 M-6 0H6V5H-6Z"/>
+</g>
+<text x="145.16666666666669" y="1037" fill="#09575d" font-size="14" font-weight="600" text-anchor="middle">打开任务 301</text>
+<text x="145.16666666666669" y="1057" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">iframe · ID + Token</text>
+<path d="M272.3333333333333 1041H240.33333333333337" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M246.33333333333337 1037L240.33333333333337 1041l6 4" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M135.16666666666669 1074V1096m-4 -5l4 5 4 -5" fill="none" stroke="#066665" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="35.000000000000014" y="1100" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="135.16666666666669" y="1126" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">点击「执行」</text>
+<text x="135.16666666666669" y="1146" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">在平台内的 BKFlow 页面</text>
+<rect x="519.6666666666667" y="1100" width="200.33333333333334" height="60" rx="7" fill="#ffffff" stroke="#c7cdd3" stroke-width="1"/>
+<text x="619.8333333333334" y="1126" fill="#142e48" font-size="14" font-weight="600" text-anchor="middle">按 test 租户执行任务</text>
+<text x="619.8333333333334" y="1146" fill="#516478" font-size="12.6" font-weight="400" text-anchor="middle">核对用户、租户和操作权限</text>
+<path d="M241.33333333333337 1136H513.6666666666667" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M507.66666666666674 1132L513.6666666666667 1136l-6 4" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="377.5" y="1125" fill="#516478" font-size="12.3" font-weight="500" text-anchor="middle">登录态 + Bkflow-TOKEN</text>
+<path d="M619.8333333333334 1195H135.16666666666669" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M141.16666666666669 1191L135.16666666666669 1195l6 4" fill="none" stroke="#066665" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="188.8" y="1184" width="377.4" height="22" rx="4" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="377.5" y="1199" fill="#516478" font-size="12.6" font-weight="500" text-anchor="middle">仅 test 租户内获授权的用户可查看任务 301 的结果</text>
+</svg>

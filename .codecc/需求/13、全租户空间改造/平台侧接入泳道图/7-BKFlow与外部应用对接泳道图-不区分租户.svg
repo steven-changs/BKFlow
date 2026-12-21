@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="896" viewBox="0 0 900 896" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5a6b85"/>
+    </marker>
+    <style>
+      .lane-header { fill: #e8f0fe; stroke: #9fb6d9; stroke-width: 1.5; }
+      .lane-body { fill: #ffffff; stroke: #9fb6d9; stroke-width: 1.5; }
+      .header-text { font-size: 16px; font-weight: bold; fill: #2c3e5c; text-anchor: middle; }
+      .header-sub { font-size: 12px; fill: #6b7a94; text-anchor: middle; }
+      .node { fill: #ffffff; stroke: #4a7bd0; stroke-width: 1.8; rx: 8; }
+      .node-text { font-size: 14px; fill: #2c3e5c; text-anchor: middle; }
+      .node-sub { font-size: 12px; fill: #6b7a94; text-anchor: middle; }
+      .flow { stroke: #5a6b85; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .title { font-size: 20px; font-weight: bold; fill: #1f2d3d; text-anchor: middle; }
+      .note-box { fill: #f7faff; stroke: #9fb6d9; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .note-title { font-size: 12px; font-weight: bold; fill: #2c3e5c; text-anchor: start; }
+      .note-text { font-size: 11px; fill: #4a586e; text-anchor: start; }
+    </style>
+  </defs>
+
+  <text x="450" y="40" class="title">BKFlow 与外部应用对接泳道图（多租户场景，不区分 system 与一般租户）</text>
+
+  <!-- 泳道框：个人用户（空间管理员） / BKFlow / 平台用户 / 授权用户 / 插件服务 -->
+  <rect x="24" y="60" width="164" height="816" class="lane-header" />
+  <rect x="24" y="110" width="164" height="766" class="lane-body" />
+  <rect x="196" y="60" width="164" height="816" class="lane-header" />
+  <rect x="196" y="110" width="164" height="766" class="lane-body" />
+  <rect x="368" y="60" width="164" height="816" class="lane-header" />
+  <rect x="368" y="110" width="164" height="766" class="lane-body" />
+  <rect x="540" y="60" width="164" height="816" class="lane-header" />
+  <rect x="540" y="110" width="164" height="766" class="lane-body" />
+  <rect x="712" y="60" width="164" height="816" class="lane-header" />
+  <rect x="712" y="110" width="164" height="766" class="lane-body" />
+
+  <!-- 泳道标题 -->
+  <text x="106" y="80" class="header-text">个人用户</text>
+  <text x="106" y="99" class="header-sub">（空间管理员）Web，免 token</text>
+  <text x="278" y="80" class="header-text">BKFlow</text>
+  <text x="278" y="99" class="header-sub">API / 前端 / 执行引擎</text>
+  <text x="450" y="80" class="header-text">平台用户</text>
+  <text x="450" y="99" class="header-sub">外部应用平台 API 调用</text>
+  <text x="622" y="80" class="header-text">授权用户</text>
+  <text x="622" y="99" class="header-sub">token 指定的用户（可非本人）</text>
+  <text x="794" y="80" class="header-text">插件服务</text>
+  <text x="794" y="99" class="header-sub">外部系统</text>
+
+  <!-- 第 1 步：创建空间 -->
+  <rect x="32" y="140" width="148" height="56" class="node" />
+  <text x="106" y="162" class="node-text">创建空间 / 空间配置</text>
+  <text x="106" y="180" class="node-sub">Web 登录；租户 = 自己</text>
+
+  <rect x="204" y="140" width="148" height="56" class="node" />
+  <text x="278" y="162" class="node-text">空间</text>
+  <text x="278" y="180" class="node-sub">按租户隔离</text>
+
+  <rect x="376" y="140" width="148" height="56" class="node" />
+  <text x="450" y="159" class="node-text">平台调 API 创建空间</text>
+  <text x="450" y="174" class="node-sub">返回 space_id</text>
+  <text x="450" y="189" class="node-sub">空间租户 = 应用请求租户</text>
+
+  <!-- 第 2 步：流程 -->
+  <rect x="32" y="218" width="148" height="56" class="node" />
+  <text x="106" y="240" class="node-text">编排 / 发布流程</text>
+  <text x="106" y="258" class="node-sub">Web</text>
+
+  <rect x="204" y="218" width="148" height="56" class="node" />
+  <text x="278" y="240" class="node-text">流程</text>
+  <text x="278" y="258" class="node-sub">统一存储在空间内</text>
+
+  <rect x="376" y="218" width="148" height="56" class="node" />
+  <text x="450" y="240" class="node-text">平台调 API 创建流程</text>
+  <text x="450" y="258" class="node-sub">返回 template_id</text>
+
+  <!-- 第 3 步：任务 -->
+  <rect x="32" y="296" width="148" height="56" class="node" />
+  <text x="106" y="318" class="node-text">Web 创建 / 管理任务</text>
+  <text x="106" y="336" class="node-sub">从流程发起</text>
+
+  <rect x="204" y="296" width="148" height="56" class="node" />
+  <text x="278" y="318" class="node-text">任务</text>
+  <text x="278" y="336" class="node-sub">任务租户 = 空间租户</text>
+
+  <rect x="376" y="296" width="148" height="56" class="node" />
+  <text x="450" y="318" class="node-text">平台调 API 创建任务</text>
+  <text x="450" y="336" class="node-sub">返回 task_id</text>
+
+  <!-- 第 4 步：平台签发授权（可签给本人或其他用户） -->
+  <rect x="204" y="374" width="148" height="56" class="node" />
+  <text x="278" y="393" class="node-text">校验并签发 token</text>
+  <text x="278" y="408" class="node-sub">校验空间租户与应用</text>
+  <text x="278" y="423" class="node-sub">返回 token</text>
+
+  <rect x="376" y="374" width="148" height="56" class="node" />
+  <text x="450" y="393" class="node-text">平台调 API 签发授权</text>
+  <text x="450" y="408" class="node-sub">可签给本人或其他用户</text>
+  <text x="450" y="423" class="node-sub">执行需 OPERATE 授权</text>
+
+  <!-- 第 5 步：授权用户打开页面（iframe 由平台开发时嵌入，不在流程内） -->
+  <rect x="548" y="452" width="148" height="56" class="node" />
+  <text x="622" y="471" class="node-text">打开详情 / 任务页</text>
+  <text x="622" y="486" class="node-sub">在平台页面的 iframe 中</text>
+  <text x="622" y="501" class="node-sub">URL 带 token 存 cookie</text>
+
+  <!-- 第 6 步：查看 / 操作任务（个人用户 Web 与 授权用户 iframe 两条路径） -->
+  <rect x="32" y="530" width="148" height="56" class="node" />
+  <text x="106" y="552" class="node-text">Web 查看 / 执行任务</text>
+  <text x="106" y="570" class="node-sub">空间管理员免 token</text>
+
+  <rect x="204" y="530" width="148" height="56" class="node" />
+  <text x="278" y="552" class="node-text">前端 / 接口</text>
+  <text x="278" y="570" class="node-sub">token / 管理员身份鉴权</text>
+
+  <rect x="548" y="530" width="148" height="56" class="node" />
+  <text x="622" y="549" class="node-text">查看 / 操作任务</text>
+  <text x="622" y="564" class="node-sub">须为 token 指定的用户</text>
+  <text x="622" y="579" class="node-sub">执行需 OPERATE 授权</text>
+
+  <!-- 第 7 步：执行期调用插件 -->
+  <rect x="204" y="608" width="148" height="56" class="node" />
+  <text x="278" y="630" class="node-text">执行引擎</text>
+  <text x="278" y="648" class="node-sub">按任务租户异步执行</text>
+
+  <rect x="720" y="608" width="148" height="56" class="node" />
+  <text x="794" y="630" class="node-text">插件服务</text>
+  <text x="794" y="648" class="node-sub">任务租户 / system 插件</text>
+
+  <!-- 横向：Web / API 调 BKFlow -->
+  <line x1="180" y1="168" x2="200" y2="168" class="flow" />
+  <line x1="376" y1="168" x2="356" y2="168" class="flow" />
+  <line x1="180" y1="246" x2="200" y2="246" class="flow" />
+  <line x1="376" y1="246" x2="356" y2="246" class="flow" />
+  <line x1="180" y1="324" x2="200" y2="324" class="flow" />
+  <line x1="376" y1="324" x2="356" y2="324" class="flow" />
+  <line x1="376" y1="402" x2="356" y2="402" class="flow" />
+
+  <!-- 授权：平台 -> 授权用户（token 可签给他人） -->
+  <polyline points="450,430 450,480 544,480" class="flow" />
+
+  <!-- 横向：个人用户 Web 与授权用户 iframe 访问 BKFlow、引擎调用插件 -->
+  <line x1="180" y1="558" x2="200" y2="558" class="flow" />
+  <line x1="548" y1="558" x2="356" y2="558" class="flow" />
+  <line x1="352" y1="636" x2="716" y2="636" class="flow" />
+
+  <!-- 纵向：同一参与方的先后步骤 -->
+  <line x1="106" y1="196" x2="106" y2="214" class="flow" />
+  <line x1="106" y1="274" x2="106" y2="292" class="flow" />
+  <line x1="106" y1="352" x2="106" y2="526" class="flow" />
+  <line x1="450" y1="196" x2="450" y2="214" class="flow" />
+  <line x1="450" y1="274" x2="450" y2="292" class="flow" />
+  <line x1="450" y1="352" x2="450" y2="370" class="flow" />
+  <line x1="622" y1="508" x2="622" y2="526" class="flow" />
+  <line x1="278" y1="586" x2="278" y2="604" class="flow" />
+
+  <!-- 平台侧说明：空间创建者即空间管理员 -->
+  <rect x="376" y="686" width="148" height="180" rx="8" class="note-box" />
+  <text x="384" y="708" class="note-title">创建空间者 = 空间管理员</text>
+  <text x="384" y="730" class="note-text">创建时写入 superusers</text>
+  <text x="384" y="746" class="note-text">调用用户或 config 指定者</text>
+  <text x="384" y="762" class="note-text">成为该空间管理员</text>
+  <text x="384" y="778" class="note-text">· 可登录 bkflow Web</text>
+  <text x="384" y="794" class="note-text">  免 token 管理空间</text>
+  <text x="384" y="810" class="note-text">· 可加同租户成员为管理员</text>
+  <text x="384" y="826" class="note-text">· iframe 里看不到列表</text>
+  <text x="384" y="842" class="note-text">  （列表在 Web 看，或</text>
+  <text x="384" y="858" class="note-text">    平台自己写页面）</text>
+</svg>

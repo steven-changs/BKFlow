@@ -1,0 +1,112 @@
+这是关于记忆用户所选项目 需求 代码的调整，昨天我做这个需求做了开发，代码已经被git保存，功能已经实现，但是存在一些错误。
+现在需要找到这些代码，做一些调整，主要是架构上的调整
+
+1、需求代码写的位置不对
+	url:
+	当前存放的位置是：D:\program\project\BKFlow\bkflow\interface\user_urls.py
+  问题有：
+	1 user_urls.py 如果应用下存在url.py 文件则需要把路由存放到url.py下
+	2 存放的位置不对，不是存放到interface下 而是需要存放到 space下 space的位置是D:\program\project\BKFlow\bkflow\space
+	model:
+	当前位置： D:\program\project\BKFlow\bkflow\interface\models.py
+	目标位置：D:\program\project\BKFlow\bkflow\space\models.py
+	迁移文件：
+	当前位置：D:\program\project\BKFlow\bkflow\interface\migrations
+	目标位置：D:\program\project\BKFlow\bkflow\space\migrations
+
+应该还有其他的，具体可以通过git来找 昨天 用户为 gys_stevenchangs_pmc 修改的代码 
+
+2 当前分支不对 之前是在一个开发分支上面开发的，由于其他的原因不得不删除掉这个开发分支，同时有不知道什么原因开发分支的代码出现到当前的分支上
+  记住原则，这个分支上的代码 就保持现状态，不能修改
+  切换一个开发分支，分支命名你定
+  我们在这个分支上面修改
+  完成修改后，生成提交的commit信息，但不要commit 等我检查 我手动commit
+  
+  
+3 除了上面我给到的内容外，你需要找git 我提交的部分，看看是否还存在别的东西。
+	比如配置文件的修改，这些不能提交 你需要优先把上次commit的文件有哪些理出来 我来过滤掉本地配置文件
+	
+4、上次提交涉及到前端的代码 也需要检查代码位置是否正确，配置文件是否更改
+
+
+问题的解答：
+看样子 git内容已经混乱了，不能够在git中找到内容 你看到的git commit 应该是全部的代码了把
+	这个分支的内容代码完整，但是缺少版本管理的信息，
+		可以看到项目中所有文件都是新增代码 这不是对的
+	先远程拉取master分支，切一个分支出来，这个分支就有git版本管理的信息，而我们这边修改的文件，也能看出来。对比的结果需要给我看下，因为这里会涉及到忽略文件 这个需要我来定
+
+
+ 1 包含
+ 2、不清楚 开发分支的代码 代码是原原本本在这的
+ 3 是的 全部代码
+ 4 我希望你新建分支开发，同时是基于当前changshijie-flowok 上切出去，但是 这个分支git混乱，我估计需要从master切，然后使用这个分支的代码覆盖 我是觉得 具体你来定
+ 
+ 
+ 配置文件都不要提交
+ 后端（7个文件）：
+1. A bkflow/interface/migrations/0002_userpreference.py - 数据库迁移文件  迁移到space
+2. M bkflow/interface/models.py - 模型修改								迁移到space
+3. A bkflow/interface/user_urls.py - 路由文件（需要移动到 space）			迁移到space
+4. M bkflow/interface/views.py - 视图修改									迁移到space
+
+前端（3个文件）：
+5. M frontend/src/components/layout/MenuSelect.vue - 菜单选择组件
+6. M frontend/src/store/index.js - store 入口文件
+7. A frontend/src/store/modules/user.js - 用户模块
+
+⚠️ 需要你确认的配置文件（3个）
+
+- M .gitignore
+- M config/dev.py
+- M frontend/build/webpack.dev.conf.js
+
+这些配置文件的修改需要你决定是否提交，还是属于本地配置应该忽略。 
+
+🚫 应该忽略的文件
+
+- 所有 docs/、tools/、scripts/ 下的文件
+- celerybeat-schedule.* 文件
+- check_*.py 测试文件
+
+ 后端的修改我给你做了指示
+ 前端的不变
+ 配置相关的，具体代码给我看下
+ 忽略文件不动
+ 
+ 
+功能正常 
+但是有一些问题：
+
+
+1、本地的文件导出都有 能不能放到一个目录下，并且请在项目.claude目录下 同步下位置可以吗
+
+
+2、D:\program\project\BKFlow\bkflow\space\views.py
+视图采用类视图的写法，参考相同文件中其他视图来写
+
+3、config\dev 文件 不太好加入忽略文件，但是我们在上面的修改不能提交过去 这里的修改需要搬运到其他文件中 然后dev引用 先看这个文件有没有配置这个文件 我不太想因为我本地的配置修改了生产环境中配置的代码
+
+
+启动脚本 不能git管理定好了就不动了
+
+
+
+INFO "GET /api/bk-login/prod/login/api/v3/open/bk-tokens/userinfo/ HTTP/1.1" 302 0
+INFO "GET /api/bk-login/prod/login/api/v3/open/bk-tokens/userinfo/ HTTP/1.1" 302 0
+INFO "GET /api/bk-login/prod/login/api/v3/open/bk-tokens/userinfo/ HTTP/1.1" 302 0
+INFO "GET /api/bk-login/prod/login/api/v3/open/bk-tokens/userinfo/ HTTP/1.1" 302 0
+
+我记得之前没有频繁请求这个接口的吧 
+现在的情况是 这个接口 请求的频率很高 一秒钟都要好几次 不像是正常的请求
+
+我在想是否是因为这个原因，导致mysql爆炸的
+
+
+这个请求是否是 前端发出的，如果是前端发出的这么频繁的请求的话，那问题应该是在前端
+
+
+所有的服务都是500的错误
+
+一个接口不断的请求，这个接口会访问数据库 导致mysql 连接池爆炸
+
+

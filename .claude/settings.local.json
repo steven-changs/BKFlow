@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git *)",
+      "Bash",
+      "PowerShell(& \"D:\\\\program\\\\env\\\\bkflow_env\\\\Scripts\\\\python.exe\" --version)",
+      "PowerShell(& \"D:\\\\program\\\\env\\\\bkflow_env\\\\Scripts\\\\python.exe\" -c \"print\\('Hello from BKFlow Python'\\)\")",
+      "PowerShell(& \"D:\\\\program\\\\env\\\\bkflow_env\\\\Scripts\\\\python.exe\" -c \"import django; print\\(f'Django version: {django.VERSION}'\\)\")",
+      "PowerShell(claude *)",
+      "PowerShell(Get-Command *)",
+      "PowerShell(npm list *)",
+      "PowerShell(npm outdated *)"
+    ]
+  }
+}

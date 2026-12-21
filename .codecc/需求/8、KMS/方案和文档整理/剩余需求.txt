@@ -1,0 +1,19 @@
+1、之前的开发中推送上去了一些本地代码，需要删除掉 
+  存在于 wsig.py config/init manage 等位置
+  具体代码：
+  elif os.environ.get('LOCAL_KMS_TEST', '') == 'true':
+    # 本地测试：使用模拟解密
+    print("\n🧪 [本地测试模式] 使用模拟 KMS 解密\n")
+    from bkflow.contrib.kms_mock import mock_decrypt_kms_secrets
+    mock_decrypt_kms_secrets()
+	
+2、之前生成的一些文档 已经提交的 需要更新 
+	docs/guide/kms_integration.md
+	
+3、页面认证错误处理问题处理 page_not_found
+	修改已经存在于项目暂存区
+
+4、项目ai文档梳理
+	继承文档，多余错误文档处理
+
+

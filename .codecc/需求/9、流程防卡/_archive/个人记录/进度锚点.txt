@@ -1,0 +1,141 @@
+1、当前项目版本的情况
+	包已经存在，缺少代码，当前分支就能复现问题
+	新版本已经给到 再master分支，新建一个本地分支同步最新代码来验证 问题是否解决
+	
+2、流程测试的逻辑
+	问题的核心：
+		中间件redis出现问题，导致消息丢失。  
+		因此 复现的逻辑
+
+
+	复现：
+		1、
+
+3、
+
+-【BKFlow】s-mart包 接入 KMS 跟进
+-【BKFlow】流程防卡测试准备
+
+
+
+
+存在的阻塞小问题：
+1、流程中一个节点执行完成，发送消息到下一个节点，这个过程是借助 中间件 redis完成的吗
+
+2、流程是celery work执行的，应该还需要配合 celery beat 配合完成。  engine 应该只是触发这个任务执行
+	或许 流程管理，节点任务执行  流程执行状态 等等 这些逻辑 需要重新梳理一下
+	请给一个文档，再方案的目录下
+	
+	
+	
+	# 如果 local_settings 被加载，调用其中间件配置函数
+import sys
+if 'local_settings' in sys.modules:
+    if hasattr(sys.modules['local_settings'], '_setup_middleware'):
+        sys.modules['local_settings']._setup_middleware()
+
+
+需求方案：D:\program\project\BAK1\BKFlow\owner\需求\4、流程防卡\三期卡住治理做了什么.md
+具体代码：是git中最后一次提交
+验证文档： D:\program\project\BAK1\BKFlow\owner\需求\4、流程防卡\验证文档.md
+
+
+往期处理文档：D:\program\project\BAK1\BKFlow\owner\需求\4、流程防卡\个人记录\方案
+
+
+s1检测类型 只检测 ServiceActivity 类型的节点
+
+而我们的节点是暂停节点，节点类型是 node_type = emptystartevent 类型
+
+root_state 这个是整个流程的状态 ，root表示的是根流程 应该是主流程的意思
+	整个流程不是运行的状态，就没有卡住这个事情了 
+	因此 要保证 流程是运行状态的
+
+游标cursor 追不上
+	游标会更新到扫描的时间，我觉得这个逻辑是错误的。应该是要记录上一次扫描时间才对，
+	而且 是需要在上一次扫描时间上提前6分钟。因为每次扫描都是扫描6分钟之前的
+	那么这次扫描就应该从上一次的位置开始扫描，而不是以现在扫描的时间为准，这样的话，这个区间不就是0 了
+	
+signature_scan_enabled = false 
+这是否是说明咱们配置错了 我意思就是配置就应该是打开的
+虽然 你在后面调用的时候强制扫描也没错，但是我觉得配置开始就是不对的
+
+
+
+针对下面的回答，我说下
+  # 我们找到的流程中有这些节点：
+  1. n7120703095f3e88a848049aa04419f5 - EmptyStartEvent (开始节点)
+  2. n967a5513b533fb5a50c60b2fe4ae6d3 - ServiceActivity (pause_node 暂停节点) ✅
+  3. nea82128a1313f6e8c5968b5471c802f - ServiceActivity (bk_display 节点)
+  4. (结束节点)
+
+  关键点：
+  - EmptyStartEvent 不是"暂停节点"，它是"空开始事件"（流程的起点）
+  - 暂停节点（pause_node）实际上是 ServiceActivity 类型！
+  - 我们最终使用的就是这个 ServiceActivity 类型的暂停节点
+
+  为什么 S1 只检测 ServiceActivity？
+
+  因为只有 ServiceActivity 才会：
+  1. 执行实际的业务逻辑（调用后端服务、插件等）
+  2. 存在"执行完成 → 发送消息 → 消息丢失"这个过程
+  3. 开始/结束节点只是标记，不存在"消息丢失"的问题
+
+我说：EmptyStartEvent为什么会出现 我们处理的节点是这种类型呢，是这种类型导致不能捕获吗 
+	我理解的话我们的关注点是在暂停的节点上吧，后面你手动改数据，难道是改的开始节点的？
+	
+
+
+环境变量配置：
+	开启三个扫描器部分：
+		  问题根源
+
+		  1. 环境变量缺失：
+			- .env 文件中没有设置 BKAPP_DIAGNOSTICS_SIGNATURE_SCAN_ENABLED
+			- env.py 读取环境变量，默认值是 False
+		  2. 配置加载顺序：
+		  env.py (环境变量) → False
+			 ↓
+		  config/default.py (Django 配置) → True
+			 ↓
+		  但 env.py 的值已经被某些模块缓存了
+		  3. 为什么有时是 True 有时是 False：
+			- 取决于在 django.setup() 之前还是之后读取配置
+			- check-config.py 在 django.setup() 之后读取 → True
+			- 某些初始化代码可能在之前就读取了 → False
+
+		  正确的做法
+
+		  在 .env 文件中设置环境变量：
+
+		  BKAPP_DIAGNOSTICS_SIGNATURE_SCAN_ENABLED=true
+		  BKAPP_DIAGNOSTICS_CALLBACK_SCAN_ENABLED=true
+		  BKAPP_DIAGNOSTICS_WINDOW_SCAN_ENABLED=true
+		  
+		  同时config.default 配置
+		  # 检测开关：开启三个扫描器
+			BKAPP_DIAGNOSTICS_CALLBACK_SCAN_ENABLED = True      # 回调扫描（每30秒，检测S4）
+			BKAPP_DIAGNOSTICS_SIGNATURE_SCAN_ENABLED = True     # 丢失类型扫描（每1分钟，检测S1/S2/S3/S5/S6）
+			BKAPP_DIAGNOSTICS_WINDOW_SCAN_ENABLED = True        # 无动静兜底扫描（每10分钟）
+
+环境变量配置优先级
+
+
+
+我们测试了S1卡点类型
+1、创建了暂停节点 + 消息通知节点
+2、在流程运行到 暂停节点的时候，我们把 celery-work 关掉了
+3、我们在点击继续暂停节点
+4、我们再启动celey-work
+
+这种方式 我们没有触发 捕获的错误
+
+然后我们直接把这个流程跑完了，在后台该数据来触发 捕获
+接着就是碰到问题解决问题，
+到最后也是成功触发捕获
+
+我上面的说法，是正确的吗？
+如果是正确的话，我想知道我们能够实现 之前没有触发的那种做法把 而不是直接改后台的数据
+
+
+现在的

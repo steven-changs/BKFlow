@@ -1,0 +1,87 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="2. Engine (8001)" type="PythonConfigurationType" factoryName="Python">
+    <module name="BKFlow" />
+    <option name="INTERPRETER_OPTIONS" value="" />
+    <option name="PARENT_ENVS" value="true" />
+    <envs>
+      <env name="PYTHONUNBUFFERED" value="1" />
+      <env name="BKFLOW_MODULE_TYPE" value="engine" />
+      <env name="DJANGO_SETTINGS_MODULE" value="config.dev" />
+      <env name="BKPAAS_ENVIRONMENT" value="dev" />
+      <env name="BK_ENV" value="development" />
+      <env name="BKAPP_APIGW_ENVIRONMENT" value="prod" />
+      <env name="ENABLE_SWAGGER_UI" value="True" />
+      <env name="APP_ID" value="bkflow" />
+      <env name="APP_CODE" value="bkflow" />
+      <env name="BKPAAS_APP_ID" value="bkflow" />
+      <env name="BKPAAS_APP_SECRET" value="bkflow-local-dev-secret-12345678" />
+      <env name="APP_TOKEN" value="bkflow-local-dev-token-12345678" />
+      <env name="SECRET_KEY" value="bkflow-local-dev-secret-key-change-in-production" />
+      <env name="BKPAAS_MAJOR_VERSION" value="3" />
+      <env name="DB_PREFIX" value="MYSQL_NAME" />
+      <env name="MYSQL_NAME" value="bkflow" />
+      <env name="MYSQL_USER" value="bkflow" />
+      <env name="MYSQL_PASSWORD" value="123456" />
+      <env name="MYSQL_HOST" value="localhost" />
+      <env name="MYSQL_PORT" value="3306" />
+      <env name="REDIS_HOST" value="localhost" />
+      <env name="REDIS_PORT" value="6379" />
+      <env name="REDIS_DB" value="0" />
+      <env name="REDIS_PASSWORD" value="" />
+      <env name="BK_PAAS_HOST" value="http://localhost:8000" />
+      <env name="BK_PAAS_INNER_HOST" value="http://localhost:8000" />
+      <env name="BK_PAAS2_URL" value="http://localhost:8000" />
+      <env name="BKPAAS_DOMAIN" value="localhost" />
+      <env name="BKPAAS_BK_DOMAIN" value="localhost" />
+      <env name="BKPAAS_ENGINE_REGION" value="ieod" />
+      <env name="BK_COMPONENT_API_URL" value="http://localhost:8000/api" />
+      <env name="BK_PAAS_ESB_HOST" value="http://localhost:8000/api" />
+      <env name="BK_API_URL_TMPL" value="http://localhost:8000/api/{api_name}/" />
+      <env name="BK_APIGW_NAME" value="bkflow" />
+      <env name="BK_APIGW_NETLOC_PATTERN" value="^(?P&lt;api_name&gt;[\w-]+)\.{hostname}" />
+      <env name="SKIP_APIGW_CHECK" value="True" />
+      <env name="BK_APIGW_REQUIRE_EXEMPT" value="True" />
+      <env name="BKPAAS_MULTI_TENANT_MODE" value="true" />
+      <env name="ENABLE_MULTI_TENANT_MODE" value="true" />
+      <env name="BKAPP_ENABLE_GLOBAL_TENANT_SPACE_CREATE" value="true" />
+      <env name="ENABLE_DEBUG_LOG" value="1" />
+      <env name="DEBUG" value="True" />
+      <env name="BK_CELERYD_CONCURRENCY" value="2" />
+      <env name="CELERY_SEND_EVENTS" value="False" />
+      <env name="APP_INTERNAL_VALIDATION_SKIP" value="True" />
+      <env name="APP_INTERNAL_TOKEN" value="local-dev-token" />
+      <env name="BKFLOW_DEFAULT_CALLBACK_KEY" value="jbSH1_3PFsM8WRZZpUXJPhlJuvuA44A7Ov0nPhFk5ZY=" />
+      <env name="BKFLOW_MODULE_CODE" value="default" />
+      <env name="RUN_VER" value="open" />
+      <env name="BKPAAS_LOGIN_EXEMPT" value="True" />
+      <env name="BKAPP_USE_PLAIN_AUTHENTICATION" value="True" />
+      <env name="BKPAAS_LOGIN_PLAIN_USERNAME" value="admin" />
+      <env name="INTERFACE_APP_URL" value="http://localhost:8000" />
+      <env name="INTERFACE_APP_INTERNAL_TOKEN" value="local-dev-token" />
+      <env name="BROKER_URL" value="redis://localhost:6379/0" />
+      <env name="CELERY_BROKER_URL" value="redis://localhost:6379/0" />
+      <env name="BKAPP_DIAGNOSTICS_SIGNATURE_SCAN_ENABLED" value="true" />
+      <env name="BKAPP_DIAGNOSTICS_CALLBACK_SCAN_ENABLED" value="true" />
+      <env name="BKAPP_DIAGNOSTICS_WINDOW_SCAN_ENABLED" value="true" />
+      <env name="BKAPP_DIAGNOSTICS_EVENT_ENABLED" value="true" />
+      <env name="BKAPP_DIAGNOSTICS_ALERT_ENABLED" value="true" />
+      <env name="BKAPP_DIAGNOSTICS_RECOVERY_ENABLED" value="false" />
+      <env name="BKAPP_DIAGNOSTICS_APPLY_ENABLED" value="false" />
+      <env name="BKFLOW_RESOURCE_ISOLATION_LEVEL" value="only_calculation" />
+    </envs>
+    <option name="SDK_HOME" value="D:\program\env\bkflow_env_py311\Scripts\python.exe" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="IS_MODULE_SDK" value="false" />
+    <option name="ADD_CONTENT_ROOTS" value="true" />
+    <option name="ADD_SOURCE_ROOTS" value="true" />
+    <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+    <option name="SCRIPT_NAME" value="$PROJECT_DIR$/manage.py" />
+    <option name="PARAMETERS" value="runserver 0.0.0.0:8001" />
+    <option name="SHOW_COMMAND_LINE" value="false" />
+    <option name="EMULATE_TERMINAL" value="false" />
+    <option name="MODULE_MODE" value="false" />
+    <option name="REDIRECT_INPUT" value="false" />
+    <option name="INPUT_FILE" value="" />
+    <method v="2" />
+  </configuration>
+</component>

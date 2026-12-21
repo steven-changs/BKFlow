@@ -1,0 +1,28 @@
+
+https://github.com/TencentBlueKing/bk-kms-sdk#getting-started
+
+1. ServiceAccount 身份权限：
+	如果使用过 init container 里面申明了一个 要复用原来的
+	如果没有的话 就需要自己生成一个  todo 如何自己生成 参考1.1 参考规范 属于网关配置 _helper.tpl
+	
+	因为一个工作负载只能挂一个sam、
+	
+2、 value.yaml 的内容 需要和运维部署的配置统一
+	运维确认：
+		1、开关是否注入到容器
+		2、role credential 可以多个 ，但是需要一一对应
+		
+	几个模块 几个信封 还是统一使用一个信封
+	
+	
+	
+
+
+待确定项：
+1、原先 如果使用init container 解决migrate 问题，就存在 serviceaccount ，需要复用   K8s资源中需要申明的1
+2 secretStore K8s资源中需要申明的2
+3 externalsrcret  K8s资源中需要申明的3
+
+
+是否不同模块都使用各自的信封还是统一使用一个，需要考虑到不同模块的轮转是否相会影响 pod重建和轮转  是否热加载
+

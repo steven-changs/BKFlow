@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5a6b85"/>
+    </marker>
+    <style>
+      .lane-header { fill: #e8f0fe; stroke: #9fb6d9; stroke-width: 1.5; }
+      .lane-body { fill: #ffffff; stroke: #9fb6d9; stroke-width: 1.5; }
+      .header-text { font-size: 16px; font-weight: bold; fill: #2c3e5c; text-anchor: middle; }
+      .header-sub { font-size: 12px; fill: #6b7a94; text-anchor: middle; }
+      .node { fill: #ffffff; stroke: #4a7bd0; stroke-width: 1.8; rx: 8; }
+      .node-text { font-size: 14px; fill: #2c3e5c; text-anchor: middle; }
+      .node-sub { font-size: 12px; fill: #6b7a94; text-anchor: middle; }
+      .flow { stroke: #5a6b85; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .title { font-size: 20px; font-weight: bold; fill: #1f2d3d; text-anchor: middle; }
+      .note-box { fill: #f7faff; stroke: #9fb6d9; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .note-title { font-size: 12px; font-weight: bold; fill: #2c3e5c; text-anchor: start; }
+      .note-text { font-size: 11px; fill: #4a586e; text-anchor: start; }
+    </style>
+  </defs>
+
+  <text x="450" y="40" class="title">BKFlow 全租户空间逻辑泳道图（tenant_mode = global）</text>
+
+  <!-- 泳道框：system 租户 · 空间管理员 / BKFlow / 其他租户 / 插件服务 -->
+  <rect x="20" y="60" width="215" height="620" class="lane-header" />
+  <rect x="20" y="110" width="215" height="570" class="lane-body" />
+  <rect x="235" y="60" width="215" height="620" class="lane-header" />
+  <rect x="235" y="110" width="215" height="570" class="lane-body" />
+  <rect x="450" y="60" width="215" height="620" class="lane-header" />
+  <rect x="450" y="110" width="215" height="570" class="lane-body" />
+  <rect x="665" y="60" width="215" height="620" class="lane-header" />
+  <rect x="665" y="110" width="215" height="570" class="lane-body" />
+
+  <!-- 泳道标题 -->
+  <text x="127.5" y="84" class="header-text">system 租户 · 空间管理员</text>
+  <text x="127.5" y="103" class="header-sub">bkflow Web（免 token）</text>
+  <text x="342.5" y="84" class="header-text">BKFlow</text>
+  <text x="342.5" y="103" class="header-sub">空间 / 流程 / 任务 / 引擎</text>
+  <text x="557.5" y="84" class="header-text">其他租户（如 test）</text>
+  <text x="557.5" y="103" class="header-sub">平台 API 调用 / iframe + token</text>
+  <text x="772.5" y="84" class="header-text">插件服务</text>
+  <text x="772.5" y="103" class="header-sub">外部系统</text>
+
+  <!-- 第 1 步：创建全租户空间 -->
+  <rect x="47.5" y="140" width="160" height="70" class="node" />
+  <text x="127.5" y="162" class="node-text">创建全租户空间</text>
+  <text x="127.5" y="180" class="node-sub">仅 system 租户用户可建</text>
+  <text x="127.5" y="195" class="node-sub">创建者自动写入 superusers</text>
+
+  <rect x="262.5" y="140" width="160" height="70" class="node" />
+  <text x="342.5" y="159" class="node-text">全租户空间</text>
+  <text x="342.5" y="176" class="node-sub">tenant_mode = global</text>
+  <text x="342.5" y="191" class="node-sub">tenant_id = system</text>
+  <text x="342.5" y="204" class="node-sub">绑定 app_code 应用</text>
+
+  <!-- 第 2 步：配置空间 / 凭证 -->
+  <rect x="47.5" y="226" width="160" height="70" class="node" />
+  <text x="127.5" y="248" class="node-text">配置空间管理员 / 凭证</text>
+  <text x="127.5" y="266" class="node-sub">superusers 名单</text>
+  <text x="127.5" y="281" class="node-sub">凭证仅空间管理员可读写</text>
+
+  <rect x="262.5" y="226" width="160" height="70" class="node" />
+  <text x="342.5" y="248" class="node-text">空间配置 / 凭证</text>
+  <text x="342.5" y="266" class="node-sub">凭证加密入库、出参脱敏</text>
+  <text x="342.5" y="281" class="node-sub">空间租户固定为 system</text>
+
+  <!-- 第 3 步：其他租户建流程 / 流程可见与写隔离 -->
+  <rect x="477.5" y="312" width="160" height="70" class="node" />
+  <text x="557.5" y="334" class="node-text">平台调 API 建流程</text>
+  <text x="557.5" y="352" class="node-sub">create_template</text>
+  <text x="557.5" y="367" class="node-sub">流程租户 = 创建者租户</text>
+
+  <rect x="262.5" y="312" width="160" height="70" class="node" />
+  <text x="342.5" y="332" class="node-text">流程</text>
+  <text x="342.5" y="348" class="node-sub">可见：system + 本租户</text>
+  <text x="342.5" y="363" class="node-sub">只能改本租户创建的流程</text>
+  <text x="342.5" y="376" class="node-sub">列表加「租户 id」列</text>
+
+  <!-- 第 4 步：其他租户建任务 -->
+  <rect x="477.5" y="398" width="160" height="70" class="node" />
+  <text x="557.5" y="418" class="node-text">平台调 API 建任务</text>
+  <text x="557.5" y="434" class="node-sub">模板：本租户 或 system</text>
+  <text x="557.5" y="449" class="node-sub">手动：任务租户 = 发起用户</text>
+  <text x="557.5" y="462" class="node-sub">定时：任务租户 = 流程创建者</text>
+
+  <rect x="262.5" y="398" width="160" height="70" class="node" />
+  <text x="342.5" y="420" class="node-text">任务</text>
+  <text x="342.5" y="438" class="node-sub">列表/详情/操作只限本租户</text>
+  <text x="342.5" y="453" class="node-sub">跨租户任务一律拒绝</text>
+
+  <!-- 第 5 步：iframe + token 查看 / 操作任务 -->
+  <rect x="477.5" y="484" width="160" height="70" class="node" />
+  <text x="557.5" y="504" class="node-text">iframe 查看 / 操作任务</text>
+  <text x="557.5" y="520" class="node-sub">平台签 token 给用户</text>
+  <text x="557.5" y="535" class="node-sub">请求带 Bkflow-TOKEN</text>
+  <text x="557.5" y="548" class="node-sub">token 绑定 用户+资源+操作</text>
+
+  <rect x="262.5" y="484" width="160" height="70" class="node" />
+  <text x="342.5" y="504" class="node-text">前端 / 接口</text>
+  <text x="342.5" y="520" class="node-sub">校验 token + 按请求租户过滤</text>
+  <text x="342.5" y="535" class="node-sub">仅可访问被授权的具体资源</text>
+  <text x="342.5" y="548" class="node-sub">任务租户 ≠ 请求租户则拒绝</text>
+
+  <!-- 第 6 步：执行引擎调用插件 -->
+  <rect x="262.5" y="570" width="160" height="70" class="node" />
+  <text x="342.5" y="590" class="node-text">执行引擎</text>
+  <text x="342.5" y="606" class="node-sub">按任务租户异步执行</text>
+  <text x="342.5" y="621" class="node-sub">结果回写任务</text>
+
+  <rect x="692.5" y="570" width="160" height="70" class="node" />
+  <text x="772.5" y="590" class="node-text">插件服务</text>
+  <text x="772.5" y="606" class="node-sub">编辑期：请求租户 + system</text>
+  <text x="772.5" y="621" class="node-sub">执行期：任务租户 + system</text>
+
+  <!-- 左侧边界说明 -->
+  <rect x="32" y="312" width="191" height="246" rx="8" class="note-box" />
+  <text x="40" y="332" class="note-title">全租户空间边界</text>
+  <text x="40" y="354" class="note-text">· 仅 system 租户可创建（Web）</text>
+  <text x="40" y="370" class="note-text">  tenant_mode = global</text>
+  <text x="40" y="386" class="note-text">  tenant_id = system</text>
+  <text x="40" y="402" class="note-text">· 判全租户用 tenant_mode</text>
+  <text x="40" y="418" class="note-text">  system 租户也能建单租户空间</text>
+  <text x="40" y="434" class="note-text">· 只放宽「空间归属」一层，</text>
+  <text x="40" y="450" class="note-text">  缺租户 / 归属不一致一律拒绝</text>
+  <text x="40" y="466" class="note-text">  不回退 system</text>
+  <text x="40" y="482" class="note-text">· 插件 code 全局唯一</text>
+  <text x="40" y="498" class="note-text">· 同租户不同空间仍隔离</text>
+  <text x="40" y="514" class="note-text">  ENABLE_MULTI_TENANT_MODE</text>
+  <text x="40" y="530" class="note-text">  = False 等价现状</text>
+
+  <!-- 横向：Web 创建/配置、其他租户调 BKFlow、引擎调插件 -->
+  <line x1="207.5" y1="175" x2="258.5" y2="175" class="flow" />
+  <line x1="207.5" y1="261" x2="258.5" y2="261" class="flow" />
+  <line x1="477.5" y1="347" x2="426.5" y2="347" class="flow" />
+  <line x1="477.5" y1="433" x2="426.5" y2="433" class="flow" />
+  <line x1="477.5" y1="519" x2="426.5" y2="519" class="flow" />
+  <line x1="422.5" y1="605" x2="688.5" y2="605" class="flow" />
+
+  <!-- 纵向：同一参与方的先后步骤 -->
+  <line x1="127.5" y1="210" x2="127.5" y2="222" class="flow" />
+  <line x1="342.5" y1="554" x2="342.5" y2="566" class="flow" />
+  <line x1="557.5" y1="382" x2="557.5" y2="394" class="flow" />
+  <line x1="557.5" y1="468" x2="557.5" y2="480" class="flow" />
+</svg>

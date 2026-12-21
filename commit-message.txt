@@ -1,0 +1,47 @@
+fix: 添加 Django 4.2 必需的 CSRF 和 ALLOWED_HOSTS 配置支持 PaaS 部署 #967
+
+问题：
+- Django 4.2 新增 CSRF_TRUSTED_ORIGINS 必需配置
+- Django 4.2 对 ALLOWED_HOSTS 验证更严格
+- 之前缺少这些配置导致 PaaS 部署后出现 403 CSRF 和 400 Bad Request 错误
+
+解决方案：
+- 在 config/prod.py 和 config/stag.py 添加 CSRF_TRUSTED_ORIGINS 配置
+- 支持从 BKAPP_CSRF_TRUSTED_ORIGINS 环境变量读取
+- 支持从 BKPAAS_URL 自动提取并生成 http/https 双协议配置
+- 添加 ALLOWED_HOSTS 动态配置
+- 支持从 BKAPP_ALLOWED_HOSTS 环境变量读取
+- 支持从 BKPAAS_URL 自动提取域名
+
+环境变量示例：
+- BKAPP_CSRF_TRUSTED_ORIGINS=https://apps.paas3-dev.bktencent.com,
+  http://apps.paas3-dev.bktencent.com
+- BKAPP_ALLOWED_HOSTS=apps.paas3-dev.bktencent.com,.bktencent.com,
+  127.0.0.1
+
+影响：
+- 修复 Django 4.2 在 PaaS 容器部署时的 CSRF 403 错误
+- 修复 Django 4.2 在 PaaS 容器部署时的 400 Bad Request 错误
+- 完全从环境变量读取，无硬编码，适配容器化部署
+
+问题1 (P1)：stag.py 的 str.replace 参数类型错误
+- config/stag.py 将 count 参数误传为字符串 "1"
+- 当 BKPAAS_URL 以 http:// 开头时会导致 TypeError 启动崩溃
+- 修复：将 "1" 改为整数 1
+
+问题2 (P1)：CSRF_TRUSTED_ORIGINS 直接使用原始 BKPAAS_URL
+- 原始 BKPAAS_URL 可能含路径或尾斜杠
+- Django CSRF_TRUSTED_ORIGINS 要求纯 scheme://netloc 格式
+- 修复：使用 urlparse 提取 scheme 和 netloc，去除路径和尾斜杠
+
+问题3 (P1)：用 BKPAAS_URL netloc 覆盖 ALLOWED_HOSTS
+- BKPAAS_URL 是平台地址，应用真实访问域名可能不同
+- 覆盖会导致应用自身域名和跨模块调用被 400 拒绝
+- 修复：不再自动覆盖 ALLOWED_HOSTS，保留 blueapps 原有行为
+- 仅在明确配置 BKAPP_ALLOWED_HOSTS 时才覆盖
+
+影响：
+- 修复预发布环境启动崩溃问题
+- 修复 CSRF 校验因格式问题导致的 403 错误
+- 保持应用模块间调用和真实访问域名的兼容性
+- 不破坏 blueapps 默认的 ALLOWED_HOSTS 配置

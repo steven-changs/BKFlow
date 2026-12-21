@@ -1,0 +1,2 @@
+pick 2b701e88 fix: 添加 Django 4.2 必需的 CSRF 和 ALLOWED_HOSTS 配置支持 PaaS 部署 #967
+squash 97281027 fix: 修复 Django 4.2 CSRF 和 ALLOWED_HOSTS 配置问题 #967

@@ -1,0 +1,19 @@
+================================================================
+获取 INTERFACE_APP_INTERNAL_TOKEN1 环境变量的值
+================================================================
+
+【在容器内执行】
+
+cd /app && python manage.py shell << 'EOF'
+import os
+
+var_name = "INTERFACE_APP_INTERNAL_TOKEN"
+value = os.environ.get(var_name, "NOT_SET")
+
+if value != "NOT_SET":
+    print(f"{var_name}={value}")
+else:
+    print(f"{var_name} NOT FOUND")
+EOF
+
+================================================================

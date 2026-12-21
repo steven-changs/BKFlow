@@ -1,0 +1,650 @@
+BKFlow 防卡功能完整测试报告
+================================================================================
+
+测试时间: 2026-10-19 09:36:42
+测试结果: 0/6 通过
+
+
+================================================================================
+S1 - execute_dispatch_lost
+================================================================================
+
+描述: execute 消息丢失
+状态: 失败
+
+输出:
+加载环境变量: D:\program\project\BAK1\BKFlow\.env
+update bk_approve component model
+update debug_plugin component model
+update bk_display component model
+update dmn_plugin component model
+update bk_http_request component model
+update bk_notify component model
+update pause_node component model
+update python_code component model
+update remote_plugin component model
+update sleep_timer component model
+update subcanvas_plugin component model
+update subprocess_plugin component model
+update uniform_api component model
+update uniform_api component model
+update uniform_api component model
+update uniform_api component model
+update value_assign component model
+update component models
+update component models finish
+update bk_user_selector variable model
+update datatable variable model
+update datetime variable model
+update datetime_range variable model
+update input variable model
+update int variable model
+update json_variable variable model
+update select variable model
+update textarea variable model
+update variable models
+update variable models finish
+================================================================================
+  创建 S1 测试流程
+================================================================================
+
+生成的 ID:
+  Root Pipeline: n072817c72a09425e8c84e44db0881e8d
+  Start Node: n067a0159386444aea19ce01849af20d3
+  Pause Node: n49f51fbc15a748fca7b484f5f39bd1f9
+  Display Node: n63d2c9f5f693462f9dd33c06d2342108
+  End Node: n6ebd2685db4a4c99bd3d80de559e5dc8
+
+步骤 1: 创建 Process
+--------------------------------------------------------------------------------
+✅ Process 创建成功:
+   ID: 102
+   Root: n072817c72a09425e8c84e44db0881e8d
+   Current Node: n49f51fbc15a748fca7b484f5f39bd1f9
+   Asleep: True
+   Dead: False
+   Heartbeat: 2026-10-19 01:25:53.245852+00:00
+
+步骤 2: 创建节点定义
+--------------------------------------------------------------------------------
+✅ 开始节点创建: n067a0159386444aea19ce01849af20d3
+✅ 暂停节点创建: n49f51fbc15a748fca7b484f5f39bd1f9 (ServiceActivity)
+✅ 消息展示节点创建: n63d2c9f5f693462f9dd33c06d2342108
+✅ 结束节点创建: n6ebd2685db4a4c99bd3d80de559e5dc8
+
+步骤 3: 创建 State
+--------------------------------------------------------------------------------
+✅ Root State 创建: n072817c72a09425e8c84e44db0881e8d (RUNNING)
+✅ Start Node State 创建: n067a0159386444aea19ce01849af20d3 (FINISHED)
+✅ Pause Node State 创建: n49f51fbc15a748fca7b484f5f39bd1f9 (FINISHED)
+   Archived Time: 2026-10-19 01:26:03.245852+00:00
+⚠️  Display Node State 未创建 (模拟 execute 消息丢失)
+
+步骤 4: 验证 S1 条件
+--------------------------------------------------------------------------------
+✅ 条件 1: Process.dead = False
+   实际值: False
+✅ 条件 2: Process.asleep = True
+   实际值: True
+✅ 条件 3: Root State = RUNNING
+   实际值: RUNNING
+✅ 条件 4: Node.type = ServiceActivity
+   实际值: ServiceActivity
+✅ 条件 5: Node State = FINISHED
+   实际值: FINISHED
+✅ 条件 6: archived_time > heartbeat
+   实际值: 2026-10-19 01:26:03.245852+00:00 > 2026-10-19 01:25:53.245852+00:00
+✅ 条件 7: elapsed > 360s
+   实际值: 590s
+
+✅ 所有条件已满足!
+
+步骤 5: 删除扫描游标
+--------------------------------------------------------------------------------
+✅ 已删除 2 个扫描游标
+
+步骤 6: 触发 S1 扫描
+--------------------------------------------------------------------------------
+正在执行扫描...
+✅ 扫描完成:
+   扫描结果: 2 个报告
+
+步骤 7: 检查检测结果
+--------------------------------------------------------------------------------
+✅ 检测到 1 个 S1 案例!
+
+案例 #2:
+  类型: execute_dispatch_lost
+  严重程度: critical
+  置信度: 0.95
+  状态: open
+  消息: 节点已完成，但后继节点的执行消息没有被消费
+  创建时间: 2026-10-19 01:35:57.380308+00:00
+
+================================================================================
+  测试总结
+================================================================================
+
+🎉 测试成功!
+
+创建的测试数据:
+  Process ID: 102
+  Root Pipeline ID: n072817c72a09425e8c84e44db0881e8d
+  Pause Node ID: n49f51fbc15a748fca7b484f5f39bd1f9
+  Display Node ID: n63d2c9f5f693462f9dd33c06d2342108
+
+验证结果:
+✅ 测试流程创建成功
+✅ S1 状态构造成功
+✅ 7 个检测条件满足
+✅ DiagnosticCase 成功创建
+
+结论: S1 防卡检测功能正常工作!
+
+================================================================================
+测试数据信息已保存到: D:\program\project\BAK1\BKFlow\scripts\S1_Created_Flow_Info.txt
+
+
+错误: [local_settings] 本地开发配置已加载
+[local_settings] 已禁用 get_user_timezone API 调用
+[local_settings] 中间件配置函数已定义，等待 config/dev.py 调用
+[local_settings] DisableLoginMiddleware 已插入到 AuthenticationMiddleware 之后（位置 11）
+
+[local_settings] 中间件已配置: 20 -> 18
+[local_settings] - CSRF 中间件已移除
+[local_settings] - 登录中间件已移除
+
+
+================================================================================
+S2 - schedule_dispatch_lost
+================================================================================
+
+描述: schedule 消息丢失
+状态: 失败
+
+输出:
+加载环境变量: D:\program\project\BAK1\BKFlow\.env
+update bk_approve component model
+update debug_plugin component model
+update bk_display component model
+update dmn_plugin component model
+update bk_http_request component model
+update bk_notify component model
+update pause_node component model
+update python_code component model
+update remote_plugin component model
+update sleep_timer component model
+update subcanvas_plugin component model
+update subprocess_plugin component model
+update uniform_api component model
+update uniform_api component model
+update uniform_api component model
+update uniform_api component model
+update value_assign component model
+update component models
+update component models finish
+update bk_user_selector variable model
+update datatable variable model
+update datetime variable model
+update datetime_range variable model
+update input variable model
+update int variable model
+update json_variable variable model
+update select variable model
+update textarea variable model
+update variable models
+update variable models finish
+================================================================================
+  创建 S2 测试流程 - schedule_dispatch_lost
+================================================================================
+
+生成的 ID:
+  Root Pipeline: n7435c83d9f64421cbca71ce79418546a
+  Start Node: n9e96ccfbdc124122a40514c6dad67083
+  Timer Node: ne064c43127f14454958f276b684f935d (定时节点)
+  Display Node: n5699323737ca4b128a875049dea7aa09
+  End Node: nfeb358ce330f4d8daae4869a4d95c5d4
+
+步骤 1: 创建 Process
+--------------------------------------------------------------------------------
+✅ Process 创建成功:
+   ID: 103
+   Current Node: ne064c43127f14454958f276b684f935d (定时节点)
+
+步骤 2: 创建节点定义
+--------------------------------------------------------------------------------
+✅ 开始节点创建: n9e96ccfbdc124122a40514c6dad67083
+✅ 定时节点创建: ne064c43127f14454958f276b684f935d (sleep_timer)
+✅ 消息展示节点创建: n5699323737ca4b128a875049dea7aa09
+✅ 结束节点创建: nfeb358ce330f4d8daae4869a4d95c5d4
+
+步骤 3: 创建 State
+--------------------------------------------------------------------------------
+✅ Root State 创建: n7435c83d9f64421cbca71ce79418546a (RUNNING)
+✅ Start Node State 创建: n9e96ccfbdc124122a40514c6dad67083 (FINISHED)
+✅ Timer Node State 创建: ne064c43127f14454958f276b684f935d (FINISHED)
+   Archived Time: 2026-10-19 01:26:12.056742+00:00
+
+步骤 4: 验证 S2 条件
+--------------------------------------------------------------------------------
+✅ 条件 1: Process.dead = False
+   实际值: False
+✅ 条件 2: Process.asleep = True
+   实际值: True
+✅ 条件 3: Root State = RUNNING
+   实际值: RUNNING
+✅ 条件 4: Node.type = ServiceActivity
+   实际值: ServiceActivity
+✅ 条件 5: Node State = FINISHED
+   实际值: FINISHED
+✅ 条件 6: archived_time > heartbeat
+   实际值: 2026-10-19 01:26:12.056742+00:00 > 2026-10-19 01:26:02.056742+00:00
+✅ 条件 7: elapsed > 360s
+   实际值: 590s
+
+✅ 所有条件已满足!
+
+步骤 5: 删除扫描游标
+--------------------------------------------------------------------------------
+✅ 已删除 2 个扫描游标
+
+步骤 6: 触发扫描
+--------------------------------------------------------------------------------
+正在执行扫描...
+✅ 扫描完成
+
+步骤 7: 检查检测结果
+--------------------------------------------------------------------------------
+❌ 未检测到 S2 案例
+
+可能原因:
+1. S2 的检测逻辑可能不同
+2. 需要特殊的定时节点标识
+3. 检测条件与 S1 有差异
+================================================================================
+  测试总结
+================================================================================
+
+创建的测试数据:
+  Process ID: 103
+  Root Pipeline ID: n7435c83d9f64421cbca71ce79418546a
+  Timer Node ID: ne064c43127f14454958f276b684f935d
+
+⚠️  S2 测试流程已创建
+
+说明:
+S2 (schedule_dispatch_lost) 的检测逻辑可能与 S1 不同
+可能需要特定的定时节点配置或额外的标识
+请查看代码确认 S2 的具体检测条件
+
+================================================================================
+测试数据信息已保存到: D:\program\project\BAK1\BKFlow\owner\需求\4、流程防卡\自动测试\S2\S2_Created_Flow_Info.txt
+
+
+错误: [local_settings] 本地开发配置已加载
+[local_settings] 已禁用 get_user_timezone API 调用
+[local_settings] 中间件配置函数已定义，等待 config/dev.py 调用
+[local_settings] DisableLoginMiddleware 已插入到 AuthenticationMiddleware 之后（位置 11）
+
+[local_settings] 中间件已配置: 20 -> 18
+[local_settings] - CSRF 中间件已移除
+[local_settings] - 登录中间件已移除
+
+
+================================================================================
+S3 - callback_dispatch_lost
+================================================================================
+
+描述: callback 轮询消息丢失
+状态: 失败
+
+输出:
+update bk_approve component model
+update debug_plugin component model
+update bk_display component model
+update dmn_plugin component model
+update bk_http_request component model
+update bk_notify component model
+update pause_node component model
+update python_code component model
+update remote_plugin component model
+update sleep_timer component model
+update subcanvas_plugin component model
+update subprocess_plugin component model
+update uniform_api component model
+update uniform_api component model
+update uniform_api component model
+update uniform_api component model
+update value_assign component model
+update component models
+update component models finish
+update bk_user_selector variable model
+update datatable variable model
+update datetime variable model
+update datetime_range variable model
+update input variable model
+update int variable model
+update json_variable variable model
+update select variable model
+update textarea variable model
+update variable models
+update variable models finish
+================================================================================
+  创建 S3 测试流程 - callback_dispatch_lost
+================================================================================
+
+生成的 ID:
+  Root Pipeline: ndbecf768004b460a9a66f919a98b31f6
+  Callback Node: n54e6c0383c164502b11c747fa11fa583 (回调节点)
+
+步骤 1: 创建 Process
+--------------------------------------------------------------------------------
+✅ Process 创建成功: ID=104
+
+步骤 2: 创建节点定义
+--------------------------------------------------------------------------------
+✅ 回调节点创建: n54e6c0383c164502b11c747fa11fa583
+
+步骤 3: 创建 State
+--------------------------------------------------------------------------------
+✅ Callback Node State 创建: n54e6c0383c164502b11c747fa11fa583 (RUNNING)
+   说明: 节点等待回调，但 callback Schedule 丢失
+
+步骤 4: 触发扫描
+--------------------------------------------------------------------------------
+✅ 扫描完成
+
+步骤 5: 检查检测结果
+--------------------------------------------------------------------------------
+⚠️  未检测到 S3 案例
+说明: S3 的检测条件可能需要特定的回调配置
+
+================================================================================
+  测试总结
+================================================================================
+Process ID: 104
+Root: ndbecf768004b460a9a66f919a98b31f6
+Callback Node: n54e6c0383c164502b11c747fa11fa583
+
+测试信息已保存
+
+
+错误: [local_settings] 本地开发配置已加载
+[local_settings] 已禁用 get_user_timezone API 调用
+[local_settings] 中间件配置函数已定义，等待 config/dev.py 调用
+[local_settings] DisableLoginMiddleware 已插入到 AuthenticationMiddleware 之后（位置 11）
+
+[local_settings] 中间件已配置: 20 -> 18
+[local_settings] - CSRF 中间件已移除
+[local_settings] - 登录中间件已移除
+
+
+================================================================================
+S4 - callback_procedure_expired
+================================================================================
+
+描述: callback 消息过期
+状态: 失败
+
+输出:
+update bk_approve component model
+update debug_plugin component model
+update bk_display component model
+update dmn_plugin component model
+update bk_http_request component model
+update bk_notify component model
+update pause_node component model
+update python_code component model
+update remote_plugin component model
+update sleep_timer component model
+update subcanvas_plugin component model
+update subprocess_plugin component model
+update uniform_api component model
+update uniform_api component model
+update uniform_api component model
+update uniform_api component model
+update value_assign component model
+update component models
+update component models finish
+update bk_user_selector variable model
+update datatable variable model
+update datetime variable model
+update datetime_range variable model
+update input variable model
+update int variable model
+update json_variable variable model
+update select variable model
+update textarea variable model
+update variable models
+update variable models finish
+================================================================================
+  创建 S4 测试流程 - callback_procedure_expired
+================================================================================
+
+生成的 ID:
+  Root Pipeline: n3961a51dff7e49df9cb3e14267631a50
+  Pause Node: ncd502c15771346c9aa48148647190b52 (暂停节点)
+
+步骤 1: 创建 Process
+--------------------------------------------------------------------------------
+✅ Process 创建成功: ID=105
+
+步骤 2: 创建节点定义
+--------------------------------------------------------------------------------
+✅ 暂停节点创建: ncd502c15771346c9aa48148647190b52
+
+步骤 3: 创建 State
+--------------------------------------------------------------------------------
+✅ Pause Node State 创建: ncd502c15771346c9aa48148647190b52 (RUNNING)
+   说明: 节点运行中，但 CallbackData 丢失
+
+步骤 4: 触发扫描
+--------------------------------------------------------------------------------
+✅ 扫描完成
+
+步骤 5: 检查检测结果
+--------------------------------------------------------------------------------
+⚠️  未检测到 S4 案例
+说明: S4 需要节点 RUNNING 且 CallbackData 不存在
+
+================================================================================
+  测试总结
+================================================================================
+Process ID: 105
+Root: n3961a51dff7e49df9cb3e14267631a50
+Pause Node: ncd502c15771346c9aa48148647190b52
+
+测试信息已保存
+
+
+错误: [local_settings] 本地开发配置已加载
+[local_settings] 已禁用 get_user_timezone API 调用
+[local_settings] 中间件配置函数已定义，等待 config/dev.py 调用
+[local_settings] DisableLoginMiddleware 已插入到 AuthenticationMiddleware 之后（位置 11）
+
+[local_settings] 中间件已配置: 20 -> 18
+[local_settings] - CSRF 中间件已移除
+[local_settings] - 登录中间件已移除
+
+
+================================================================================
+S5 - subproc_dispatch_lost
+================================================================================
+
+描述: 子流程 execute 丢失
+状态: 失败
+
+输出:
+update bk_approve component model
+update debug_plugin component model
+update bk_display component model
+update dmn_plugin component model
+update bk_http_request component model
+update bk_notify component model
+update pause_node component model
+update python_code component model
+update remote_plugin component model
+update sleep_timer component model
+update subcanvas_plugin component model
+update subprocess_plugin component model
+update uniform_api component model
+update uniform_api component model
+update uniform_api component model
+update uniform_api component model
+update value_assign component model
+update component models
+update component models finish
+update bk_user_selector variable model
+update datatable variable model
+update datetime variable model
+update datetime_range variable model
+update input variable model
+update int variable model
+update json_variable variable model
+update select variable model
+update textarea variable model
+update variable models
+update variable models finish
+================================================================================
+  创建 S5 测试流程 - subproc_dispatch_lost
+================================================================================
+
+生成的 ID:
+  父流程 Root: nadd6fa7c01f049beb510a15250779331
+  子流程节点: ncd532e697ff84883bd2d212e88be66ab
+  子流程 Root: n61290e8555454b20ad61d77517fe6e7a
+
+步骤 1: 创建父流程 Process
+--------------------------------------------------------------------------------
+✅ 父流程创建: ID=106
+步骤 2: 创建子流程 Process
+--------------------------------------------------------------------------------
+✅ 子流程创建: ID=107, parent_id=106
+
+步骤 3: 创建节点定义
+--------------------------------------------------------------------------------
+✅ 子流程节点创建: ncd532e697ff84883bd2d212e88be66ab
+
+步骤 4: 创建 State
+--------------------------------------------------------------------------------
+✅ 父流程: subprocess_node (RUNNING)
+✅ 子流程: child_root (FINISHED)
+   说明: 子流程完成，但父流程未收到 execute
+
+步骤 5: 触发扫描
+--------------------------------------------------------------------------------
+✅ 扫描完成
+
+步骤 6: 检查检测结果
+--------------------------------------------------------------------------------
+⚠️  未检测到 S5 案例
+说明: S5 需要父子流程关系和特定状态
+
+================================================================================
+  测试总结
+================================================================================
+父流程 ID: 106
+子流程 ID: 107
+父流程 Root: nadd6fa7c01f049beb510a15250779331
+
+测试信息已保存
+
+
+错误: [local_settings] 本地开发配置已加载
+[local_settings] 已禁用 get_user_timezone API 调用
+[local_settings] 中间件配置函数已定义，等待 config/dev.py 调用
+[local_settings] DisableLoginMiddleware 已插入到 AuthenticationMiddleware 之后（位置 11）
+
+[local_settings] 中间件已配置: 20 -> 18
+[local_settings] - CSRF 中间件已移除
+[local_settings] - 登录中间件已移除
+
+
+================================================================================
+S6 - wake_dispatch_lost
+================================================================================
+
+描述: 唤醒消息丢失
+状态: 失败
+
+输出:
+update bk_approve component model
+update debug_plugin component model
+update bk_display component model
+update dmn_plugin component model
+update bk_http_request component model
+update bk_notify component model
+update pause_node component model
+update python_code component model
+update remote_plugin component model
+update sleep_timer component model
+update subcanvas_plugin component model
+update subprocess_plugin component model
+update uniform_api component model
+update uniform_api component model
+update uniform_api component model
+update uniform_api component model
+update value_assign component model
+update component models
+update component models finish
+update bk_user_selector variable model
+update datatable variable model
+update datetime variable model
+update datetime_range variable model
+update input variable model
+update int variable model
+update json_variable variable model
+update select variable model
+update textarea variable model
+update variable models
+update variable models finish
+================================================================================
+  创建 S6 测试流程 - wake_dispatch_lost
+================================================================================
+
+生成的 ID:
+  Root Pipeline: nc4409106a18845af9458b7fc530c139a
+  Task Node: n4ec3899b8b2649e6a62c3c0c6e9922bc
+
+步骤 1: 创建 Process
+--------------------------------------------------------------------------------
+✅ Process 创建成功: ID=108
+   suspended=False (已恢复)
+
+步骤 2: 创建节点定义
+--------------------------------------------------------------------------------
+✅ 任务节点创建: n4ec3899b8b2649e6a62c3c0c6e9922bc
+
+步骤 3: 创建 State
+--------------------------------------------------------------------------------
+✅ Task Node State 创建: n4ec3899b8b2649e6a62c3c0c6e9922bc (FINISHED)
+   说明: 从暂停恢复后完成，但唤醒 execute 丢失
+
+步骤 4: 触发扫描
+--------------------------------------------------------------------------------
+✅ 扫描完成
+
+步骤 5: 检查检测结果
+--------------------------------------------------------------------------------
+⚠️  未检测到 S6 案例
+说明: S6 需要特定的暂停/恢复标记
+
+================================================================================
+  测试总结
+================================================================================
+Process ID: 108
+Root: nc4409106a18845af9458b7fc530c139a
+Task Node: n4ec3899b8b2649e6a62c3c0c6e9922bc
+
+测试信息已保存
+
+
+错误: [local_settings] 本地开发配置已加载
+[local_settings] 已禁用 get_user_timezone API 调用
+[local_settings] 中间件配置函数已定义，等待 config/dev.py 调用
+[local_settings] DisableLoginMiddleware 已插入到 AuthenticationMiddleware 之后（位置 11）
+
+[local_settings] 中间件已配置: 20 -> 18
+[local_settings] - CSRF 中间件已移除
+[local_settings] - 登录中间件已移除
+

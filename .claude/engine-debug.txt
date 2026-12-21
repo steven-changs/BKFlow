@@ -1,0 +1,65 @@
+===================================================
+Engine 服务空白页面排查命令
+===================================================
+
+【问题描述】
+访问 Engine 页面显示：只有系统出现异常，请记录下错误场景并及时与开发人员联系
+URL: https://apps.paas3-dev.bktencent.com/bkflow-eng-svc/template/mock/execute/false/125/
+
+【容器内排查步骤】
+===================================================
+
+# 1. 检查 Engine 服务日志
+echo "=== 检查最近的错误日志 ==="
+tail -100 /app/logs/bkflow.log | grep -i error
+
+# 或者查看完整日志
+tail -200 /app/logs/bkflow.log
+
+# 2. 检查 Django 配置
+echo "=== 检查 DEBUG 和 ALLOWED_HOSTS ==="
+python manage.py shell -c "from django.conf import settings; print('DEBUG:', settings.DEBUG); print('ALLOWED_HOSTS:', settings.ALLOWED_HOSTS); print('CSRF_TRUSTED_ORIGINS:', settings.CSRF_TRUSTED_ORIGINS)"
+
+# 3. 检查静态文件配置
+echo "=== 检查静态文件配置 ==="
+python manage.py shell -c "from django.conf import settings; print('STATIC_URL:', settings.STATIC_URL); print('STATIC_ROOT:', settings.STATIC_ROOT); import os; print('STATIC_ROOT exists:', os.path.exists(settings.STATIC_ROOT) if settings.STATIC_ROOT else 'Not set')"
+
+# 4. 检查模板配置
+echo "=== 检查模板配置 ==="
+python manage.py shell -c "from django.conf import settings; print('TEMPLATES:', settings.TEMPLATES[0]['DIRS'] if settings.TEMPLATES else 'Not set')"
+
+# 5. 测试该路由是否存在
+echo "=== 检查路由配置 ==="
+python manage.py show_urls | grep -i "template.*execute" || echo "路由不存在"
+
+# 6. 检查 gunicorn 进程
+echo "=== 检查 gunicorn 进程 ==="
+ps aux | grep gunicorn
+
+# 7. 尝试访问该接口（容器内）
+echo "=== 测试接口访问 ==="
+curl -s http://127.0.0.1:5000/template/mock/execute/false/125/ | head -100
+
+# 8. 检查环境变量
+echo "=== 检查关键环境变量 ==="
+env | grep -E "BKAPP_|BKPAAS_|DJANGO_" | sort
+
+===================================================
+【快速诊断一行命令】
+===================================================
+
+# 最快速的诊断
+tail -100 /app/logs/bkflow.log && python manage.py shell -c "from django.conf import settings; print('DEBUG:', settings.DEBUG)"
+
+===================================================
+【可能的原因】
+===================================================
+
+1. DEBUG=False 但没有配置 ALLOWED_HOSTS
+2. 静态文件没有正确收集
+3. 模板文件缺失
+4. 该路由视图抛出异常但被通用错误页面捕获
+5. 数据库连接问题
+6. KMS 解密问题（如果涉及敏感变量）
+
+===================================================
